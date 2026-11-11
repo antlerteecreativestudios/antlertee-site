@@ -3,8 +3,10 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useSyncExternalStore, type KeyboardEvent } from "react";
 import { contact, whatsappLink } from "@/content/site";
+import { GarmentPreview } from "./GarmentPreview";
 import { SendTechPack } from "./SendTechPack";
 import "./techpack.css";
+import "./hero.css";
 
 // The builder reads its saved draft from localStorage on first render, so it only renders in the browser.
 const TechPackBuilder = dynamic(() => import("./TechPackBuilder"), {
@@ -35,8 +37,9 @@ const OPTIONS: { mode: Mode; n: string; title: string; text: string }[] = [
 ];
 
 /**
- * The tech pack choice: two large tabs (build / send) with their panels. The URL hash picks the tab,
- * so /process/#send-tech-pack opens the send panel and #tech-pack or #build-tech-pack the builder.
+ * The Process page hero: the page headline, the tech pack choice (build / send tabs) and the live garment preview,
+ * then the panels. The URL hash picks the tab, so /process/#send-tech-pack opens the send panel and #tech-pack or
+ * #build-tech-pack the builder. The preview reads the builder's draft from the shared store (store.ts).
  */
 export function TechPackSection() {
   const hash = useSyncExternalStore(subscribeHash, () => window.location.hash, () => "");
@@ -67,58 +70,65 @@ export function TechPackSection() {
   };
 
   return (
-    <section id="tech-pack" className="section tp-section" data-nav="light" aria-labelledby="tp-title">
-      <div className="tp-intro">
-        <div>
-          <p className="br kicker">( Tech pack ) &nbsp; [ Build or send ]</p>
-          <h2 id="tp-title" className="h-section mt-4">
-            Your tech
+    <section id="tech-pack" className="tph" data-nav="dark" data-mode={mode} aria-labelledby="process-title">
+      <div className="tph-in">
+        <header className="tph-head">
+          <p className="br kicker tph-kicker">( Process ) &nbsp; [ Tech pack → bulk ]</p>
+          <h1 id="process-title" className="tph-title">
+            Build your
             <br />
-            pack<span className="dot">.</span>
-          </h2>
-        </div>
-        <p className="tp-intro-p">
-          The tech pack is the brief for your garment. Build one with us here, or send the one you already have. Either way it reaches
-          us on WhatsApp ({contact.whatsappDisplay}) or email, and we reply with options and a price.
-        </p>
-      </div>
-
-      <div className="tp-tabs" role="tablist" aria-label="How do you want to start?" ref={tabsRef} onKeyDown={onKeyDown}>
-        {OPTIONS.map((o) => (
-          <button
-            key={o.mode}
-            id={`tab-${o.mode}`}
-            type="button"
-            role="tab"
-            className="tp-tab"
-            aria-selected={mode === o.mode}
-            aria-controls={PANEL[o.mode]}
-            tabIndex={mode === o.mode ? 0 : -1}
-            onClick={() => choose(o.mode)}
-          >
-            <span className="tp-tab-n" aria-hidden="true">
-              {o.n}
-            </span>
-            <span className="tp-tab-t">{o.title}</span>
-            <span className="tp-tab-x">{o.text}</span>
-            <span className="tp-tab-go" aria-hidden="true">
-              {mode === o.mode ? "Selected" : "Choose"} →
-            </span>
-          </button>
-        ))}
-      </div>
-
-      <div id={PANEL.build} role="tabpanel" aria-labelledby="tab-build" className="tp-panel" hidden={mode !== "build"}>
-        <TechPackBuilder />
-        <noscript>
-          <p className="tp-loading">
-            The builder needs JavaScript. You can still send your tech pack on <a href={whatsappLink()}>WhatsApp</a> or to{" "}
-            <a href={`mailto:${contact.email}`}>{contact.email}</a>.
+            tech pack<span className="dot">.</span>
+          </h1>
+          <p className="tph-lead">
+            Pick the garment, fabric, colour, wash and artwork, and watch it come together as you go. Send it to us on WhatsApp (
+            {contact.whatsappDisplay}) or email and we reply with options and a price.
           </p>
-        </noscript>
-      </div>
-      <div id={PANEL.send} role="tabpanel" aria-labelledby="tab-send" className="tp-panel" hidden={mode !== "send"}>
-        <SendTechPack onBuild={() => choose("build", true)} />
+          <a className="tph-how" href="#how-it-works">
+            How it works ↓
+          </a>
+        </header>
+
+        <div className="tp-tabs tph-tabs" role="tablist" aria-label="How do you want to start?" ref={tabsRef} onKeyDown={onKeyDown}>
+          {OPTIONS.map((o) => (
+            <button
+              key={o.mode}
+              id={`tab-${o.mode}`}
+              type="button"
+              role="tab"
+              className="tp-tab"
+              aria-selected={mode === o.mode}
+              aria-controls={PANEL[o.mode]}
+              tabIndex={mode === o.mode ? 0 : -1}
+              onClick={() => choose(o.mode)}
+            >
+              <span className="tp-tab-n" aria-hidden="true">
+                {o.n}
+              </span>
+              <span className="tp-tab-t">{o.title}</span>
+              <span className="tp-tab-x">{o.text}</span>
+              <span className="tp-tab-go" aria-hidden="true">
+                {mode === o.mode ? "Selected" : "Choose"} →
+              </span>
+            </button>
+          ))}
+        </div>
+
+        <GarmentPreview mode={mode} />
+
+        <div className="tph-panels" data-nav="light">
+          <div id={PANEL.build} role="tabpanel" aria-labelledby="tab-build" className="tp-panel" hidden={mode !== "build"}>
+            <TechPackBuilder />
+            <noscript>
+              <p className="tp-loading">
+                The builder needs JavaScript. You can still send your tech pack on <a href={whatsappLink()}>WhatsApp</a> or to{" "}
+                <a href={`mailto:${contact.email}`}>{contact.email}</a>.
+              </p>
+            </noscript>
+          </div>
+          <div id={PANEL.send} role="tabpanel" aria-labelledby="tab-send" className="tp-panel" hidden={mode !== "send"}>
+            <SendTechPack onBuild={() => choose("build", true)} />
+          </div>
+        </div>
       </div>
     </section>
   );

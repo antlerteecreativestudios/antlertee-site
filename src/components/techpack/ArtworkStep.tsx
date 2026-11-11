@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { techniques, zonesFor, type TechniqueId, type View } from "@/content/techpack";
 import type { StepProps } from "./fields";
 import { GarmentFlat } from "./GarmentFlat";
 import { activePlacements, garmentLabel } from "./logic";
+import { setPreviewFocus } from "./store";
 
 const focusSoon = (id: string) => requestAnimationFrame(() => document.getElementById(id)?.focus({ preventScroll: false }));
 
@@ -17,6 +18,10 @@ export function ArtworkStep({ data, update, set }: StepProps) {
   const [view, setView] = useState<View>("front");
   const [selected, setSelected] = useState<string | null>(null);
   const markers = activePlacements(data);
+
+  // Tell the live preview what is being worked on, so it turns to that zone (e.g. the back for a full-back print).
+  useEffect(() => setPreviewFocus({ zone: selected, view }), [selected, view]);
+  useEffect(() => () => setPreviewFocus({ zone: null, view: null }), []);
 
   const add = (id: string) =>
     update((d) => (d.placements[id] ? d : { ...d, placements: { ...d.placements, [id]: { technique: "", size: "" } } }));

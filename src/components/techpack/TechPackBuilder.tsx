@@ -1,14 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { flushSync } from "react-dom";
 import { contact, mailtoLink, whatsappLink } from "@/content/site";
-import { emptyTechPack, steps, type StepId, type TechPack } from "@/content/techpack";
+import { emptyTechPack, steps, type StepId } from "@/content/techpack";
 import { getLenis } from "@/lib/lenis";
 import { ArtworkStep } from "./ArtworkStep";
 import { ColoursStep, ContactFields, FabricStep, FitStep, GarmentStep, LabelsStep, SizesStep } from "./BuilderSteps";
 import type { SetField, StepProps, Update } from "./fields";
 import { ReviewSummary } from "./ReviewSummary";
+import { getDraft, setDraftData, setDraftStep, subscribeDraft } from "./store";
 import { TechPackSheet } from "./TechPackSheet";
 import {
   clearDraft,
@@ -16,7 +17,6 @@ import {
   errorField,
   errorStep,
   garmentLabel,
-  loadDraft,
   saveDraft,
   validateAll,
   validateStep,
@@ -67,9 +67,8 @@ function storageWorks(): boolean {
  * read from localStorage on first render. Output is a printable sheet and a WhatsApp / email message.
  */
 export default function TechPackBuilder() {
-  const [initial] = useState(loadDraft);
-  const [data, setData] = useState<TechPack>(initial.data);
-  const [step, setStep] = useState(initial.step);
+  // The draft lives in the shared store (read from localStorage on first use) so the live preview can follow it.
+  const { data, step } = useSyncExternalStore(subscribeDraft, getDraft);
   const [canSave] = useState(storageWorks);
   const [attempt, setAttempt] = useState<Attempt>(null);
   const [sent, setSent] = useState<Sent>(null);
@@ -101,10 +100,12 @@ export default function TechPackBuilder() {
     const root = rootRef.current;
     if (root) {
       const top = root.getBoundingClientRect().top;
-      if (top < 0 || top > window.innerHeight * 0.6) {
+      // The builder's scroll-margin-top clears the nav, and on phones the sticky garment preview too.
+      const offset = Number.parseFloat(getComputedStyle(root).scrollMarginTop) || 88;
+      if (top < offset - 8 || top > window.innerHeight * 0.6) {
         const lenis = getLenis();
-        if (lenis) lenis.scrollTo(root, { offset: -88, duration: 0.6 });
-        else window.scrollTo({ top: window.scrollY + top - 88 });
+        if (lenis) lenis.scrollTo(root, { offset: -offset, duration: 0.6 });
+        else window.scrollTo({ top: window.scrollY + top - offset });
       }
     }
     const id = focusAfter.current;
@@ -113,8 +114,8 @@ export default function TechPackBuilder() {
     target?.focus({ preventScroll: true });
   }, [step]);
 
-  const set: SetField = useCallback((key, value) => setData((d) => ({ ...d, [key]: value })), []);
-  const update: Update = useCallback((fn) => setData(fn), []);
+  const set: SetField = useCallback((key, value) => setDraftData((d) => ({ ...d, [key]: value })), []);
+  const update: Update = useCallback((fn) => setDraftData(fn), []);
 
   const goTo = (i: number, focusId?: string) => {
     const next = Math.max(0, Math.min(LAST, i));
@@ -127,7 +128,7 @@ export default function TechPackBuilder() {
     focusAfter.current = focusId ?? null;
     setAttempt(null);
     setSent(null);
-    setStep(next);
+    setDraftStep(next);
   };
 
   const focusFirstError = (found: Errors) => {
@@ -197,7 +198,7 @@ export default function TechPackBuilder() {
   const startOver = () => {
     if (!window.confirm("Clear this tech pack and start again?")) return;
     clearDraft();
-    setData(emptyTechPack());
+    setDraftData(() => emptyTechPack());
     setAttempt(null);
     setSent(null);
     goTo(0);
