@@ -366,8 +366,19 @@
   justify-content: center;
   padding-bottom: 6vh;
 }
+/* Full width inside --pad, so the headline lines up with the logo and the sections below. */
 .home-hero .pr-hero-in {
   width: 100%;
+  max-width: none;
+}
+.home-hero .pr-title {
+  margin-top: 0;
+}
+.home-hero .pr-ctas {
+  margin-top: clamp(28px, 5svh, 56px);
+}
+.home-hero .hero-chips {
+  margin-top: 20px;
 }
 .home-title {
   font-size: clamp(56px, 8.6vw, 156px);
@@ -409,10 +420,6 @@
   .home-title {
     font-size: 15.5vw;
   }
-  .home-hero .pr-lead {
-    margin-top: 14px;
-    font-size: 15px;
-  }
   .home-label {
     margin-top: 14px;
   }
@@ -425,18 +432,13 @@
   }
   /* Size the stage to the height left on the first screen. */
   .home-hero .pr-fig {
-    width: min(100%, calc((100svh - 565px) * 1.04));
+    width: min(100%, calc((100svh - 450px) * 1.04));
     min-width: 240px;
   }
 }
 @media (max-width: 859.98px) and (max-height: 720px) {
-  .home-hero .pr-lead {
-    display: none;
-  }
-  /* Short phones (360x640, 375x667): without the lead the stage has more room, but the 240px floor still pushed the
-     hero about 70px past the first screen; size it from the height that is left instead. */
+  /* Short phones (360x640, 375x667): the 240px floor pushed the hero past the first screen. */
   .home-hero .pr-fig {
-    width: min(100%, calc((100svh - 470px) * 1.04));
     min-width: 170px;
   }
 }
@@ -452,11 +454,6 @@
   }
   .home-title {
     font-size: clamp(48px, min(8.6vw, 14vh), 156px);
-  }
-  .home-hero .pr-lead {
-    margin-top: 16px;
-    font-size: 16px;
-    line-height: 1.5;
   }
   .home-hero .pr-ctas {
     margin-top: 20px;
@@ -550,5 +547,18 @@
   .pr-phases li,
   .pr-phases li b {
     transition: none;
+  }
+}
+
+/* Desktop: headline, buttons and phases sit together, centred against the garment. */
+@media (min-width: 860px) {
+  .home-hero .pr-hero-in {
+    grid-template-rows: auto auto;
+  }
+  .home-hero .pr-copy {
+    align-self: end;
+  }
+  .home-hero .pr-phases {
+    align-self: start;
   }
 }
