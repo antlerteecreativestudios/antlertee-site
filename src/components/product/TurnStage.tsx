@@ -140,7 +140,7 @@ export function TurnStage({ image, alt, priority }: TurnStageProps) {
       <motion.span className="turn-card" style={{ rotateY: rot }}>
         {/* The hanger-sized photo is already cached, so the card is never blank mid-flight. */}
         <Picture id={image} sizes={HANGER_SIZES} alt="" draggable={false} priority />
-        <Picture id={image} sizes="(max-width: 859.98px) 80vw, 560px" alt="" draggable={false} priority={priority} />
+        <Picture id={image} sizes="(max-width: 859.98px) 80vw, 560px" draggable={false} priority={priority} />
         <motion.span className="turn-shade" style={{ background: shade }} aria-hidden="true" />
         <motion.span className="turn-sheen" style={{ opacity: sheenOpacity, x: sheenX }} aria-hidden="true" />
       </motion.span>

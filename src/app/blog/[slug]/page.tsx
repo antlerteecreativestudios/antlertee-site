@@ -56,6 +56,12 @@ function renderBlock(block: Block, i: number) {
           {block.text}
         </p>
       );
+    case "link":
+      return (
+        <p key={i}>
+          <Link href={block.href}>{block.text}</Link>
+        </p>
+      );
     default:
       return <p key={i}>{block.text}</p>;
   }

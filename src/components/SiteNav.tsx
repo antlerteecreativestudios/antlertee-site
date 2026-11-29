@@ -4,8 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { services } from "@/content/services";
 import { nav } from "@/content/site";
 import { useDialog } from "@/lib/use-dialog";
+import { NavProducts } from "./NavProducts";
 import { SocialLinks } from "./SocialLinks";
 
 /** "yellow" is the light theme over the yellow quote CTA, where the yellow "Get a quote" pill would vanish. */
@@ -77,6 +79,9 @@ export function SiteNav() {
             </li>
             {nav.map((item) => {
               const active = isActive(pathname, item.href);
+              if (item.href === "/products/") {
+                return <NavProducts key={item.href} href={item.href} label={item.label} active={active} />;
+              }
               return (
                 <li key={item.href}>
                   <Link className="pill" href={item.href} aria-current={active ? "page" : undefined}>
@@ -143,6 +148,15 @@ export function SiteNav() {
                       {item.label}
                       <span className="dot">.</span>
                     </Link>
+                    {item.href === "/products/" && (
+                      <div className="menu-sub">
+                        {services.map((s) => (
+                          <Link key={s.slug} className="pill" href={`/manufacturing/${s.slug}/`} onClick={close}>
+                            {s.label}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
                   </li>
                 ))}
               </ul>

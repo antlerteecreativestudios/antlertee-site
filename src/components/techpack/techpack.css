@@ -1481,7 +1481,7 @@
   text-transform: uppercase;
   color: #555;
 }
-.tp-sh-title h1 {
+.tp-sh-title h2 {
   margin: 1.5mm 0 1mm;
   font: 900 24pt/0.95 var(--font-display);
   letter-spacing: -0.03em;

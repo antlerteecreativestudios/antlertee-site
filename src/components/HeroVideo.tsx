@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useMediaQuery, usePrefersReducedMotion } from "@/lib/use-media";
 
-/** Short muted loops in public/video/: a wide 1920x1080 cut for landscape screens and a tall 1080x1920 cut for phones. */
+/** Short muted loops in public/video/: a wide 1600x900 cut for landscape screens and a tall 720x1280 cut for phones. */
 export type HeroClip = "knitting" | "koi-stitching" | "washed-sweats" | "acid-hoodie" | "night-set" | "print-floor";
 
 interface NavigatorHints extends Navigator {
@@ -11,6 +11,8 @@ interface NavigatorHints extends Navigator {
 }
 
 const TALL_QUERY = "(max-aspect-ratio: 1/1)";
+/** Files in public/video/ are cached for a year: raise this whenever one is replaced. */
+const V = "?v=2";
 
 interface HeroVideoProps {
   clip: HeroClip;
@@ -82,9 +84,9 @@ export function HeroVideo({ clip, lazy = false }: HeroVideoProps) {
   return (
     <div className="mh-media" aria-hidden="true" ref={boxRef}>
       <picture>
-        <source media={TALL_QUERY} srcSet={`/video/${clip}-tall.webp`} width={1080} height={1920} />
+        <source media={TALL_QUERY} srcSet={`/video/${clip}-tall.webp${V}`} width={1080} height={1920} />
         <img
-          src={`/video/${clip}-wide.webp`}
+          src={`/video/${clip}-wide.webp${V}`}
           alt=""
           width={1920}
           height={1080}
@@ -98,7 +100,7 @@ export function HeroVideo({ clip, lazy = false }: HeroVideoProps) {
           key={cut}
           ref={videoRef}
           className={playing ? "on" : undefined}
-          src={`/video/${clip}-${cut}.mp4`}
+          src={`/video/${clip}-${cut}.mp4${V}`}
           muted
           loop
           playsInline

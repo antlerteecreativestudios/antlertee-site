@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { services } from "@/content/services";
 import { brand, contact, nav, whatsappLink } from "@/content/site";
 import { NewsletterForm } from "./NewsletterForm";
 import { SocialLinks } from "./SocialLinks";
@@ -52,6 +53,17 @@ export function SiteFooter() {
               {nav.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href}>{item.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="What we make">
+            <h2 className="ft-h">We make</h2>
+            <ul className="ft-links">
+              {services.map((s) => (
+                <li key={s.slug}>
+                  <Link href={`/manufacturing/${s.slug}/`}>{s.label}</Link>
                 </li>
               ))}
             </ul>

@@ -42,11 +42,13 @@ export const facts = {
   yearsInBusiness: "6",
   // TODO confirm with client: export markets named in posts (USA, UK, Canada, Kuwait).
   exportMarkets: ["USA", "UK", "Canada", "Kuwait"],
-  // TODO confirm with client: standard MOQ has changed many times; 50–100 per colour/design is the current Instagram line.
-  moq: "50–100",
-  moqLong: "50–100 pcs per colour / design",
-  // TODO confirm with client: 30 pcs MOQ applies only to the heat-reactive puffer (Oct 2026 caption).
-  moqPuffer: "30 pcs (this piece only)",
+  // Owner confirmed 2026-11-30: MOQ 50 units, sampling about 7 days.
+  moq: "50",
+  moqLong: "50 pcs per colour / design",
+  sampling: "about 7 days",
+  // Owner confirmed 2026-11-30: jackets and detailed specialty pieces start at 30.
+  moqSpecial: "30 pcs per colour / design",
+  moqNote: "50 pcs per colour / design, and from 30 for jackets and detailed specialty pieces",
   // TODO confirm with client: "3–4 week turnaround" (Jul 2025 caption).
   turnaround: "3–4 weeks",
   // TODO confirm with client: bomber pre-order delivery "2–3 weeks" (Nov 2025 caption).
@@ -67,6 +69,8 @@ export const nav = [
   { href: "/blog/", label: "Blog" },
   { href: "/contact/", label: "Contact" },
 ] as const;
+
+export const TECH_PACK_PDF = "/downloads/antlertee-tech-pack-template.pdf";
 
 export function whatsappLink(text?: string): string {
   const base = `https://wa.me/${contact.whatsappNumber}`;

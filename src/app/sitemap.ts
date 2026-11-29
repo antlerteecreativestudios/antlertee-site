@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { services } from "@/content/services";
 import { SITE_URL } from "@/content/site";
 import { getPosts, getProducts } from "@/lib/cms/content";
 import { absoluteUrl } from "@/lib/media";
@@ -31,6 +32,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency,
       priority,
     })),
+    ...services.map((s) => ({ url: `${SITE_URL}/manufacturing/${s.slug}/`, changeFrequency: "monthly" as const, priority: 0.8 })),
     ...(await Promise.all(
       products.map(async (p) => ({
         url: `${SITE_URL}/products/${p.slug}/`,

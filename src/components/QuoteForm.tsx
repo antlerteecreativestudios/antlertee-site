@@ -307,7 +307,7 @@ export function QuoteForm({ products }: { products: Product[] }) {
           </label>
           <input {...fieldProps("quantity")} type="number" min={1} step={1} inputMode="numeric" />
           <p className="hint" id="f-quantity-hint">
-            Standard MOQ is {facts.moqLong}.
+            Standard MOQ is {facts.moqNote}.
           </p>
           {err("quantity")}
         </div>

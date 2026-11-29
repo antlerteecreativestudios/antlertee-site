@@ -1,13 +1,14 @@
 import { PageHero } from "@/components/PageHero";
 import { Suspense } from "react";
 import { QuoteForm } from "@/components/QuoteForm";
-import { contact, facts, whatsappLink } from "@/content/site";
+import { SITE_URL, brand, contact, facts, whatsappLink } from "@/content/site";
 import { getProducts } from "@/lib/cms/content";
+import { jsonLdScript } from "@/lib/json-ld";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata = pageMeta({
   title: "Get a clothing manufacturing quote",
-  description: `Request a quote from Antlertee Creative Studios. Tell us the product, quantity and deadline; we reply on WhatsApp (${contact.whatsappDisplay}) or email. MOQ ${facts.moqLong}.`,
+  description: `Send your product, quantity and deadline. We reply on WhatsApp or email with a quote. MOQ ${facts.moqLong}.`,
   path: "/contact/",
 });
 
@@ -31,6 +32,10 @@ export default async function ContactPage() {
   const products = await getProducts();
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdScript({ "@context": "https://schema.org", "@type": "ContactPage", url: `${SITE_URL}/contact/`, mainEntity: { "@type": "Organization", name: brand.name, url: `${SITE_URL}/` } }) }}
+      />
       <PageHero id="contact-title" title="Start your drop" line="Send the idea. We send back the price." clip="acid-hoodie">
         <dl className="ct-facts">
           <div>
@@ -51,7 +56,7 @@ export default async function ContactPage() {
           </div>
           <div>
             <dt className="br">Minimums</dt>
-            <dd>MOQ {facts.moqLong}. Samples available before bulk.</dd>
+            <dd>MOQ {facts.moqNote}. Samples take {facts.sampling}.</dd>
           </div>
           <div>
             <dt className="br">Studio</dt>

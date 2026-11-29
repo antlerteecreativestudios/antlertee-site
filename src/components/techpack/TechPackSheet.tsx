@@ -46,10 +46,10 @@ export function TechPackSheet({ data, printedOn }: { data: TechPack; printedOn: 
           <img src="/brand/logo-full-ink.png" alt={brand.name} width={520} height={1012} className="tp-sh-logo" />
           <div className="tp-sh-title">
             <p className="tp-sh-k">Tech pack</p>
-            <h1>
+            <h2>
               {title}
               <span className="tp-sh-dot">.</span>
-            </h1>
+            </h2>
             <p>
               {garmentLabel(data)}
               {data.brand.trim() ? ` for ${data.brand.trim()}` : ""}

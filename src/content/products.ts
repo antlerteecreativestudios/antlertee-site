@@ -302,7 +302,7 @@ export const products: Product[] = [
       { label: "Delivery", value: `${facts.turnaroundPuffer} (pre-order)` },
     ],
     finishes: ["Heat-reactive finish", "Custom branding"],
-    moq: facts.moqPuffer,
+    moq: facts.moqSpecial,
   },
   {
     slug: "hybrid-quilted-jacket",
@@ -318,7 +318,7 @@ export const products: Product[] = [
       { label: "Closure", value: "Full zip" },
     ],
     finishes: ["Custom trims", "Embroidery", "Custom lining"],
-    moq,
+    moq: facts.moqSpecial,
   },
   {
     slug: "camo-reflective-bomber",
@@ -334,7 +334,7 @@ export const products: Product[] = [
       { label: "Delivery", value: facts.turnaroundBomber },
     ],
     finishes: ["3M reflective", "Custom lining", "Custom trims"],
-    moq,
+    moq: facts.moqSpecial,
     featured: true,
   },
   {
@@ -351,7 +351,7 @@ export const products: Product[] = [
       { label: "Finish", value: "Export quality" },
     ],
     finishes: ["Rainbow reflective", "Custom branding", "Bulk manufacturing"],
-    moq,
+    moq: facts.moqSpecial,
   },
   {
     slug: "camo-reflective-coord",
@@ -367,7 +367,7 @@ export const products: Product[] = [
       { label: "Branding", value: "Custom" },
     ],
     finishes: ["Reflective", "Custom branding", "Custom trims"],
-    moq,
+    moq: facts.moqSpecial,
   },
 
   // Denim
@@ -385,6 +385,22 @@ export const products: Product[] = [
       { label: "Fit", value: "Custom fits" },
     ],
     finishes: ["Custom wash", "Custom fit", "Custom finish", "Private label"],
+    moq,
+  },
+
+  {
+    slug: "washed-denim-joggers",
+    name: "Washed denim joggers",
+    category: "Denim",
+    sub: "Light wash, drawcord",
+    image: "denim-joggers",
+    description: "Light-blue washed denim joggers with an elastic drawcord waist and cuffed ankles, made under your label.",
+    specs: [
+      { label: "Wash", value: "Light blue" },
+      { label: "Waist", value: "Elastic with drawcord" },
+      { label: "Ankle", value: "Cuffed" },
+    ],
+    finishes: ["Custom wash", "Custom fit", "Private label"],
     moq,
   },
 
@@ -420,7 +436,7 @@ export const products: Product[] = [
       { label: "Technique", value: "High-density embroidery" },
     ],
     finishes: ["High-density embroidery", "Duck canvas"],
-    moq,
+    moq: facts.moqSpecial,
     featured: true,
   },
   {

@@ -70,7 +70,7 @@ export const collections: {
     t1: "Heat-reactive",
     t2: "Puffer",
     accent: "#ff7a5c",
-    spec: [["Shell", "Heat-reactive, imported"], ["Build", "Handcrafted, quilted"], ["Delivery", `${facts.turnaroundPuffer} (pre-order)`], ["MOQ", facts.moqPuffer]],
+    spec: [["Shell", "Heat-reactive, imported"], ["Build", "Handcrafted, quilted"], ["Delivery", `${facts.turnaroundPuffer} (pre-order)`], ["MOQ", "30 / colour"]],
   },
   {
     slug: "mineral-wash-crew",
@@ -86,7 +86,7 @@ export const collections: {
     t1: "Hybrid",
     t2: "Quilted jacket",
     accent: "#8fa6d9",
-    spec: [["Body", "Quilted, padded"], ["Sleeves & hood", "Fleece"], ["Closure", "Full zip"], ["MOQ", `${facts.moq} / colour`]],
+    spec: [["Body", "Quilted, padded"], ["Sleeves & hood", "Fleece"], ["Closure", "Full zip"], ["MOQ", "30 / colour"]],
   },
   {
     slug: "colour-block-hoodie",
@@ -212,7 +212,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "What is your minimum order quantity?",
-    a: `Our standard MOQ is ${facts.moqLong}. The heat-reactive puffer is the exception at 30 pieces.`,
+    a: `Our standard MOQ is ${facts.moqNote}.`,
   },
   {
     q: "Can I order a sample before bulk?",

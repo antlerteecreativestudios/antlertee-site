@@ -31,4 +31,16 @@ export function pageMeta({ title, description, path, image, absoluteTitle }: Pag
   };
 }
 
+/** Search results cut descriptions at about 160 characters: keep whole sentences or words, then add the tail. */
+export function clipDescription(text: string, tail = "", max = 160): string {
+  const room = max - (tail ? tail.length + 1 : 0);
+  let body = text.trim();
+  if (body.length > room) {
+    const cut = body.slice(0, room);
+    const sentence = cut.lastIndexOf(". ");
+    body = sentence > 60 ? cut.slice(0, sentence + 1) : `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:.]$/, "")}.`;
+  }
+  return tail ? `${body} ${tail}` : body;
+}
+
 export const metadataBase = new URL(SITE_URL);

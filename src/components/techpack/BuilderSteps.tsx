@@ -434,7 +434,7 @@ export function SizesStep({ data, update, errors }: StepProps) {
   const setQty = (cw: string, s: SizeId, v: string) =>
     update((d) => ({ ...d, quantities: { ...d.quantities, [cw]: { ...d.quantities[cw], [s]: v.replace(/[^\d]/g, "").slice(0, 6) } } }));
 
-  const under = data.colourways.map((c, i) => ({ c, i, t: colourwayTotal(data, c.id) })).filter((x) => isUnderMoq(x.t));
+  const under = data.colourways.map((c, i) => ({ c, i, t: colourwayTotal(data, c.id) })).filter((x) => isUnderMoq(x.t, data.garment));
   const per = sizeCount > 0 && total > 0 ? Math.round(total / (colours * sizeCount)) : 0;
 
   return (
@@ -458,7 +458,7 @@ export function SizesStep({ data, update, errors }: StepProps) {
         />
         <p className="hint" id="tp-qty-hint">
           A rough number is fine. It can change after sampling. A sample is one test piece we make for you to check first.
-          {moqMin > 0 && ` Our usual minimum is ${facts.moqLong}.`}
+          {moqMin > 0 && ` Our usual minimum is ${facts.moqNote}.`}
         </p>
         <FieldError id="tp-qty-err" message={errors.quantities} />
       </div>
@@ -467,7 +467,7 @@ export function SizesStep({ data, update, errors }: StepProps) {
         {under.length > 0 && (
           <p className="tp-note">
             {colours === 1 ? "That is" : `${under.map((u) => colourwayName(u.c, u.i)).join(", ")} ${under.length === 1 ? "is" : "are"}`} under our usual
-            minimum of {facts.moqLong}. You can still send it. We will tell you what is possible.
+            minimum of {facts.moqNote}. You can still send it. We will tell you what is possible.
           </p>
         )}
       </div>

@@ -1,3 +1,4 @@
+import { services } from "@/content/services";
 import { SITE_URL, brand, contact, facts } from "@/content/site";
 import { getPosts, getProducts } from "@/lib/cms/content";
 
@@ -15,7 +16,7 @@ export async function GET() {
     "",
     `> ${brand.description}`,
     "",
-    `${brand.name} (${brand.short}) is a private-label garment manufacturer based in ${brand.city}, ${brand.country}. We make heavyweight knitwear, fleece, outerwear, denim and jerseys for clothing brands, with in-house print, embroidery and washes. Minimum order ${facts.moqLong}; typical turnaround ${facts.turnaround}. We ship worldwide.`,
+    `${brand.name} (${brand.short}) is a private-label garment manufacturer based in ${brand.city}, ${brand.country}. We make heavyweight knitwear, fleece, outerwear, denim and jerseys for clothing brands, with in-house print, embroidery and washes. Minimum order ${facts.moqNote}. Samples take ${facts.sampling}. We ship worldwide.`,
     "",
     "## Key pages",
     `- [Home](${SITE_URL}/): what we make and how an order runs`,
@@ -25,6 +26,9 @@ export async function GET() {
     `- [About](${SITE_URL}/about/): the studio and its manufacturing unit`,
     `- [Blog](${SITE_URL}/blog/): plain-English guides to private-label manufacturing`,
     `- [Contact and quotes](${SITE_URL}/contact/): request a quote`,
+    "",
+    "## What we make",
+    ...services.map((s) => `- [${s.label}](${SITE_URL}/manufacturing/${s.slug}/): ${s.description}`),
     "",
     "## Products",
     ...products.map((p) => `- [${p.name}](${SITE_URL}/products/${p.slug}/): ${p.category}, ${p.sub}`),

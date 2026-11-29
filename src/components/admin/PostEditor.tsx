@@ -48,7 +48,7 @@ const slugify = (s: string) =>
     .replace(/^-+|-+$/g, "")
     .slice(0, 80);
 
-const BLOCK_LABEL: Record<Block["type"], string> = { p: "Paragraph", h2: "Heading", ul: "Bullet list", note: "Highlighted note" };
+const BLOCK_LABEL: Record<Block["type"], string> = { p: "Paragraph", h2: "Heading", ul: "Bullet list", note: "Highlighted note", link: "Link to a page" };
 const TYPES: Record<string, string> = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp" };
 
 /** Shopify-style blog post editor: title, summary, body blocks and cover photo; visibility, date, topic and search listing aside. */
@@ -80,7 +80,8 @@ export function PostEditor({ post, cover, csrf, siteUrl }: { post: AdminPost | n
     next.splice(to, 0, b);
     set("body", next);
   };
-  const addBlock = (type: Block["type"]) => set("body", [...form.body, type === "ul" ? { type, items: [""] } : { type, text: "" }]);
+  const addBlock = (type: Block["type"]) =>
+    set("body", [...form.body, type === "ul" ? { type, items: [""] } : type === "link" ? { type, text: "", href: "/" } : { type, text: "" }]);
 
   const save = async () => {
     if (!form.title.trim()) {
@@ -215,7 +216,7 @@ export function PostEditor({ post, cover, csrf, siteUrl }: { post: AdminPost | n
 
           <section className="a-card" aria-labelledby="h-body">
             <h2 id="h-body">Content</h2>
-            <p className="a-help" style={{ marginTop: -6, marginBottom: 10 }}>Build the post from blocks: add a paragraph, a heading, a bullet list or a highlighted note, and use the arrows to reorder.</p>
+            <p className="a-help" style={{ marginTop: -6, marginBottom: 10 }}>Build the post from blocks: add a paragraph, a heading, a bullet list, a highlighted note or a link to another page, and use the arrows to reorder.</p>
             <div className="a-blocks">
               {form.body.map((b, i) => (
                 <div key={i} className="a-block" data-type={b.type}>
@@ -229,6 +230,11 @@ export function PostEditor({ post, cover, csrf, siteUrl }: { post: AdminPost | n
                       placeholder="One point per line"
                       onChange={(e) => setBlock(i, { type: "ul", items: e.currentTarget.value.split("\n") })}
                     />
+                  ) : b.type === "link" ? (
+                    <>
+                      <input className="a-input" aria-label={`Link ${i + 1} text`} value={b.text} placeholder="Link text" onChange={(e) => setBlock(i, { ...b, text: e.currentTarget.value })} />
+                      <input className="a-input" aria-label={`Link ${i + 1} page path`} value={b.href} placeholder="/manufacturing/denim-manufacturer/" onChange={(e) => setBlock(i, { ...b, href: e.currentTarget.value })} />
+                    </>
                   ) : (
                     <textarea
                       className="a-input"
@@ -256,7 +262,7 @@ export function PostEditor({ post, cover, csrf, siteUrl }: { post: AdminPost | n
               ))}
             </div>
             <div className="a-add-block" style={{ marginTop: 10 }}>
-              {(["p", "h2", "ul", "note"] as const).map((t) => (
+              {(["p", "h2", "ul", "note", "link"] as const).map((t) => (
                 <button key={t} type="button" className="btn" onClick={() => addBlock(t)}>
                   <Icon name="plus" size={14} /> {BLOCK_LABEL[t]}
                 </button>

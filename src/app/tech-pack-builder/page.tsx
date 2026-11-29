@@ -2,7 +2,7 @@ import { PageHero } from "@/components/PageHero";
 import Link from "next/link";
 import { Faq } from "@/components/Faq";
 import { QuoteCta } from "@/components/QuoteCta";
-import { SITE_URL, brand, facts, whatsappLink } from "@/content/site";
+import { SITE_URL, brand, facts, whatsappLink, TECH_PACK_PDF } from "@/content/site";
 import { pageMeta } from "@/lib/meta";
 import { jsonLdScript } from "@/lib/json-ld";
 
@@ -47,7 +47,7 @@ const faqs = [
   },
   {
     q: "What is your minimum order?",
-    a: `Our standard minimum is ${facts.moqLong}. Samples are available before bulk.`,
+    a: `Our standard minimum is ${facts.moqNote}. Samples take ${facts.sampling}, before bulk.`,
   },
 ] as const;
 
@@ -135,7 +135,10 @@ export default function TechPackBuilderPage() {
         <p style={{ marginTop: 28 }}>
           <Link className="pill inked lg" href="/process/#build-tech-pack">
             Start step one
-          </Link>
+          </Link>{" "}
+          <a className="pill lg" href={TECH_PACK_PDF} download>
+            Grab the blank PDF
+          </a>
         </p>
       </section>
 

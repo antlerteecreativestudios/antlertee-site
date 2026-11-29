@@ -3,7 +3,7 @@ import { contact } from "@/content/site";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata = pageMeta({
-  title: "Credits",
+  title: "Photo and video credits",
   description: "Credits and licences for the 3D model, typefaces, imagery and open-source software used on this website.",
   path: "/credits/",
 });

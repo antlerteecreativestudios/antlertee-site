@@ -404,5 +404,53 @@
       360,
       720
     ]
+  },
+  "denim-joggers": {
+    "width": 720,
+    "height": 960,
+    "widths": [
+      360,
+      720
+    ]
+  },
+  "print-koi-machine": {
+    "width": 720,
+    "height": 960,
+    "widths": [
+      360,
+      720
+    ]
+  },
+  "print-koi-jacket": {
+    "width": 720,
+    "height": 960,
+    "widths": [
+      360,
+      720
+    ]
+  },
+  "print-screen": {
+    "width": 720,
+    "height": 960,
+    "widths": [
+      360,
+      720
+    ]
+  },
+  "print-dtf": {
+    "width": 720,
+    "height": 960,
+    "widths": [
+      360,
+      720
+    ]
+  },
+  "print-puff": {
+    "width": 720,
+    "height": 960,
+    "widths": [
+      360,
+      720
+    ]
   }
 }

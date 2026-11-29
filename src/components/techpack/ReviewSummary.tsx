@@ -158,7 +158,7 @@ export function ReviewSummary({ data, onEdit }: { data: TechPack; onEdit: (step:
                     <small>{parts.join(" · ") || "No quantities"}</small>
                   </span>
                   <strong>
-                    {t} pcs{isUnderMoq(t) && <em>under our usual minimum</em>}
+                    {t} pcs{isUnderMoq(t, data.garment) && <em>under our usual minimum</em>}
                   </strong>
                 </li>
               );

@@ -171,9 +171,9 @@ export function SendTechPack({ onBuild }: { onBuild: () => void }) {
   return (
     <div className="ts">
       <div className="ts-check">
-        <h3 className="ts-h">
+        <h2 className="ts-h">
           A good tech pack has<span className="dot">:</span>
-        </h3>
+        </h2>
         <ol className="ts-list">
           {techPackChecklist.map((item, i) => (
             <li key={item.title}>
@@ -326,7 +326,7 @@ export function SendTechPack({ onBuild }: { onBuild: () => void }) {
             </label>
             <input {...fp("quantity", true)} type="number" min={1} step={1} inputMode="numeric" />
             <p className="hint" id="ts-quantity-hint">
-              Standard MOQ is {facts.moqLong}.
+              Standard MOQ is {facts.moqNote}.
             </p>
             {err("quantity")}
           </div>

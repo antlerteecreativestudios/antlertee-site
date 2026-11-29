@@ -1,16 +1,17 @@
+import { jsonLdScript } from "@/lib/json-ld";
 import { PageHero } from "@/components/PageHero";
 import { ClientWorkAbout } from "@/components/home/ClientWork";
 import { Picture } from "@/components/Picture";
 import { QuoteCta } from "@/components/QuoteCta";
 import { Reveal } from "@/components/Reveal";
 import { about, capabilities } from "@/content/copy";
-import { facts } from "@/content/site";
+import { facts, SITE_URL, brand } from "@/content/site";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata = pageMeta({
   title: "About our Karachi garment factory",
   description:
-    "Antlertee Creative Studios started with a college dropout and a clothing brand and grew into its own manufacturing unit in Karachi: fabric, cut and sew, print, embroidery, washes, QC and shipping.",
+    "Our own garment unit in Karachi: fabric, cut and sew, print, embroidery, washes, QC and shipping for clothing brands.",
   path: "/about/",
 });
 
@@ -28,6 +29,10 @@ const stats = [
 export default function AboutPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdScript({ "@context": "https://schema.org", "@type": "AboutPage", url: `${SITE_URL}/about/`, mainEntity: { "@type": "Organization", name: brand.name, url: `${SITE_URL}/` } }) }}
+      />
       <PageHero
         id="about-title"
         title={<>Built from<br />the floor up</>}

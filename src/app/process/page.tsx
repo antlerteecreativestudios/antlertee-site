@@ -44,7 +44,7 @@ export default function ProcessPage() {
             works<span className="dot">.</span>
           </h2>
           <p className="hiw-lead">
-            Four steps from your idea to finished, labelled garments. MOQ {facts.moqLong}; typical turnaround {facts.turnaround}.
+            Four steps from your idea to finished, labelled garments. MOQ {facts.moqNote}. Samples take {facts.sampling}; typical turnaround {facts.turnaround}.
           </p>
         </div>
 

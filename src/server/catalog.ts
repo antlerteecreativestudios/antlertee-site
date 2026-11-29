@@ -176,6 +176,9 @@ export function validateProduct(raw: unknown): Validation<ProductInput> {
   };
 }
 
+/** A path on this site, e.g. /blog/gsm-explained/ or /downloads/template.pdf. No scheme, host, query or "//". */
+const SITE_PATH_RE = /^\/(?!\/)[a-z0-9\-/.]*$/;
+
 function cleanBlocks(v: unknown): Block[] {
   if (!Array.isArray(v)) return [];
   const out: Block[] = [];
@@ -187,6 +190,11 @@ function cleanBlocks(v: unknown): Block[] {
         .filter(Boolean)
         .slice(0, 30);
       if (items.length) out.push({ type: "ul", items });
+    } else if (b.type === "link") {
+      // Internal links only: a site path, never an external or script URL.
+      const text = cleanText(b.text, 200);
+      const href = typeof b.href === "string" ? b.href.trim() : "";
+      if (text && SITE_PATH_RE.test(href)) out.push({ type: "link", text, href });
     } else if (b.type === "p" || b.type === "h2" || b.type === "note") {
       const text = cleanText(b.text, b.type === "h2" ? 160 : 4000, b.type !== "h2");
       if (text) out.push({ type: b.type, text });
@@ -767,7 +775,7 @@ export async function importCatalog(): Promise<ImportResult> {
 
     for (const raw of rawPosts) {
       const body = Array.isArray(raw.body)
-        ? raw.body.map((b: unknown) => (isRecord(b) ? { type: SANITY_BLOCK[str(b._type)] ?? str(b._type), text: b.text, items: b.items } : null))
+        ? raw.body.map((b: unknown) => (isRecord(b) ? { type: SANITY_BLOCK[str(b._type)] ?? str(b._type), text: b.text, items: b.items, href: b.href } : null))
         : [];
       const v = validatePost({ ...raw, body, status: "published" });
       if (!v.ok) {

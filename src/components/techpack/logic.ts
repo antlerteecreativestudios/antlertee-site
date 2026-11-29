@@ -168,8 +168,9 @@ export function grandTotal(d: TechPack): number {
   return d.colourways.reduce((sum, c) => sum + colourwayTotal(d, c.id), 0);
 }
 
-export function isUnderMoq(total: number): boolean {
-  return total > 0 && moqMin > 0 && total < moqMin;
+export function isUnderMoq(total: number, garment?: string): boolean {
+  const min = garment === "jacket" ? Math.min(30, moqMin) : moqMin;
+  return total > 0 && min > 0 && total < min;
 }
 
 /** Placements on zones the chosen garment actually has, in sketch order. */

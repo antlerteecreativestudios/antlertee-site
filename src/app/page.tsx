@@ -13,7 +13,7 @@ import { pageMeta } from "@/lib/meta";
 import { jsonLdScript } from "@/lib/json-ld";
 
 export const metadata = pageMeta({
-  title: "Private-label streetwear manufacturer in Pakistan | Antlertee",
+  title: "Private-label streetwear manufacturer, Pakistan | Antlertee",
   description: `Custom hoodies, tees and jackets for clothing brands, made in Karachi. Print, embroidery and washes in-house. MOQ ${facts.moq}, shipped worldwide.`,
   path: "/",
   absoluteTitle: true,
@@ -27,16 +27,18 @@ const organization = {
   logo: `${SITE_URL}/brand/logo-full-ink.png`,
   email: contact.email,
   telephone: contact.whatsappDisplay.replace(/\s/g, ""),
-  sameAs: [contact.instagram],
+  sameAs: [contact.instagram, contact.facebook, contact.linkedin],
   address: { "@type": "PostalAddress", addressLocality: brand.city, addressCountry: "PK" },
   description: brand.description,
 };
+
+const website = { "@context": "https://schema.org", "@type": "WebSite", name: brand.name, alternateName: "Antlertee", url: `${SITE_URL}/` };
 
 export default async function HomePage() {
   const products = await getProducts();
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(organization) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript([organization, website]) }} />
       <HomeHero />
       <Statement />
       <WorkGallery />

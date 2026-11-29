@@ -2420,7 +2420,7 @@ html.seen .loader {
 }
 .ft-cols {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr)) minmax(0, 1.3fr);
+  grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)) minmax(0, 1.3fr);
   gap: 40px clamp(24px, 4vw, 64px);
   padding: clamp(20px, 4.4svh, 72px) 0;
   border-bottom: 1px solid var(--line-inv);
@@ -2573,7 +2573,7 @@ html.seen .loader {
     align-items: end;
   }
   .ft-cols {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 24px;
   }
   .ft-cols > :last-child {
@@ -3932,7 +3932,7 @@ main:focus {
   display: flex;
   height: 100%;
   width: max-content;
-  animation: strip-run 110s linear infinite;
+  animation: strip-run 40s linear infinite;
 }
 .strip-track picture {
   flex: none;
@@ -3976,4 +3976,223 @@ main:focus {
 }
 .cw-brands > :last-child {
   min-width: 0;
+}
+
+/* Technique pages: four portrait product cards. */
+.blog-grid.svc-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.svc-grid .blog-media {
+  aspect-ratio: 4 / 5;
+  height: auto;
+}
+@media (min-width: 900px) {
+  .blog-grid.svc-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Products panel (desktop nav, NavProducts.tsx) and its links in the phone menu.
+   The panel hangs from the fixed header (the li stays static) and sits below the logo, under the pill. */
+.drop-caret {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 8px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.25s var(--ease-out);
+}
+.has-drop .pill[aria-expanded="true"] .drop-caret {
+  transform: translateY(1px) rotate(-135deg);
+}
+.nav-links .pill[aria-expanded="true"] {
+  background: currentColor;
+}
+.nav-links .pill[aria-expanded="true"] > span {
+  color: var(--ink);
+}
+.nav[data-theme="light"] .nav-links .pill[aria-expanded="true"] > span,
+.nav[data-theme="yellow"] .nav-links .pill[aria-expanded="true"] > span {
+  color: var(--paper);
+}
+.nav-drop {
+  --drop-w: min(480px, 100% - 2 * var(--pad));
+  position: absolute;
+  top: 100%;
+  /* Left edge lines up with the Products pill (measured on open), kept inside the page gutter. */
+  left: clamp(var(--pad), var(--bridge-x, var(--pad)), 100% - var(--pad) - var(--drop-w));
+  z-index: 1;
+  width: var(--drop-w);
+  color: var(--paper);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity 0.2s var(--ease-out),
+    transform 0.2s var(--ease-out),
+    visibility 0s linear 0.2s;
+}
+.nav-drop[data-open="1"] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.25s var(--ease-out),
+    transform 0.25s var(--ease-out),
+    visibility 0s;
+}
+/* Hover bridge: from the bottom of the pill down to the panel (height measured on open). */
+.nav-drop::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  height: var(--bridge-h, 0px);
+}
+.nd-inner {
+  max-height: calc(100svh - 120px);
+  overflow-y: auto;
+  padding: 10px 10px 20px;
+  background: var(--ink);
+  border: 1px solid var(--line-inv);
+  border-radius: 28px;
+  box-shadow: 0 24px 60px rgba(13, 12, 11, 0.28);
+}
+.nd-list {
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.nd-list li + li {
+  border-top: 1px solid var(--line-inv);
+  margin: 0 16px;
+}
+.nd-list li:first-child {
+  margin: 0 16px;
+}
+.nd-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  color: inherit;
+  font: 800 clamp(19px, 1.6vw, 24px) / 1.1 var(--font-display);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nd-link:hover,
+.nd-link:focus-visible {
+  color: var(--yellow);
+}
+.nd-link:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.nd-arrow {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 0.2s,
+    transform 0.25s var(--ease-out);
+}
+.nd-link:hover .nd-arrow,
+.nd-link:focus-visible .nd-arrow {
+  opacity: 1;
+  transform: none;
+}
+.nd-inner > .pill {
+  margin-left: 16px;
+}
+/* The panel is always ink, whatever the nav theme: keep its button yellow, flooding to paper on hover. */
+.nav .nav-drop .pill.solid {
+  --spread: var(--paper);
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--ink);
+}
+.nav .nav-drop .pill.solid:is(:hover, :focus-visible) {
+  background: var(--paper);
+  border-color: var(--paper);
+  color: var(--ink);
+}
+@media (max-width: 859.98px) {
+  .nav-drop {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drop-caret,
+  .nd-link,
+  .nd-arrow {
+    transition: none;
+  }
+  .nav-drop,
+  .nav-drop[data-open="1"] {
+    transform: none;
+    transition:
+      opacity 0.01s,
+      visibility 0s;
+  }
+  .nd-link .nd-arrow {
+    transform: none;
+  }
+}
+/* Phone menu: the technique pages as one swipeable row of pills under "Products", so the menu keeps its height. */
+.menu nav > ul {
+  grid-template-columns: minmax(0, 1fr); /* lets the row scroll instead of widening the menu */
+}
+.menu .menu-sub {
+  display: flex;
+  gap: 8px;
+  margin: 12px calc(-1 * var(--pad)) 8px;
+  padding: 2px var(--pad);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--pad);
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+.menu .menu-sub::-webkit-scrollbar {
+  display: none;
+}
+.menu ul .menu-sub a {
+  flex: none;
+  scroll-snap-align: start;
+  font: 600 12px/1 var(--font-body);
+  letter-spacing: 0.04em;
+  color: var(--paper);
+  border-color: var(--line-inv);
+}
+/* Technique links under the product shelf. */
+.make-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 24px var(--pad);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* Still-photo heroes: keep the waist and drawcord in the wide crop. */
+.page-hero .mh-media picture img {
+  object-position: 50% 18%;
+}
+
+/* Print page has five tiles: one row on wide screens. */
+@media (min-width: 900px) {
+  .blog-grid.svc-grid:has(> li:nth-child(5)) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
 }

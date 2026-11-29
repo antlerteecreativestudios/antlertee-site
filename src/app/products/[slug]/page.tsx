@@ -4,12 +4,24 @@ import { ProductDetails } from "@/components/product/ProductDetails";
 import { ProductStage } from "@/components/product/ProductGallery";
 import { BayContents, GarmentArt, Wardrobe, bayStyle } from "@/components/product/Wardrobe";
 import { QuoteCta } from "@/components/QuoteCta";
-import { SITE_URL, brand } from "@/content/site";
+import type { Category } from "@/content/products";
+import { services } from "@/content/services";
+import { SITE_URL, brand, facts } from "@/content/site";
 import { getProduct, getProducts } from "@/lib/cms/content";
 import { absoluteUrl } from "@/lib/media";
-import { pageMeta } from "@/lib/meta";
+import { clipDescription, pageMeta } from "@/lib/meta";
 import { slotImage } from "@/server/media";
 import { jsonLdScript } from "@/lib/json-ld";
+
+/** The technique page a product links to when no page lists it on its shelf. */
+const CATEGORY_SERVICE: Record<Category, string> = {
+  Knitwear: "acid-wash-manufacturer",
+  Fleece: "hoodie-manufacturer-pakistan",
+  Outerwear: "reflective-jacket-manufacturer",
+  Denim: "denim-manufacturer",
+  Jerseys: "print-and-embroidery",
+  "Embroidery & Print": "print-and-embroidery",
+};
 
 interface Params {
   params: Promise<{ slug: string }>;
@@ -29,7 +41,7 @@ export async function generateMetadata({ params }: Params) {
   const img = await slotImage(product.image);
   return pageMeta({
     title: product.seoTitle ?? `${product.name} manufacturer`,
-    description: product.seoDescription ?? `${product.description} MOQ ${product.moq}.`,
+    description: product.seoDescription ?? clipDescription(product.description, `MOQ ${product.moq}.`),
     path: `/products/${product.slug}/`,
     image: { url: img.src, width: img.width, height: img.height, alt: img.alt },
   });
@@ -39,6 +51,7 @@ export default async function ProductPage({ params }: Params) {
   const { slug } = await params;
   const product = await getProduct(slug);
   if (!product) notFound();
+  const service = services.find((s) => s.products.includes(product.slug)) ?? services.find((s) => s.slug === CATEGORY_SERVICE[product.category]);
   const related = (await getProducts()).filter((p) => p.category === product.category && p.slug !== product.slug).slice(0, 4);
   // Prices are on request (B2B), so this is described as an item page with breadcrumbs rather than a schema.org Product:
   // Google requires a price, review or rating on Product, and would list every product page as an error otherwise.
@@ -92,6 +105,31 @@ export default async function ProductPage({ params }: Params) {
           </Link>
         </div>
       </article>
+
+      <section className="post-body-wrap" data-nav="light" data-snap="edge" aria-labelledby="order-title">
+        <div className="post-body prose-lg">
+          <h2 id="order-title" className="post-h2">
+            How to order the {product.name.toLowerCase()}
+          </h2>
+          <ul className="post-list">
+            <li>
+              <strong>Send your spec.</strong> Colours, artwork, sizes and labels, or build a{" "}
+              <Link href="/tech-pack-builder/">free tech pack</Link>. Ask if you want a different finish.
+            </li>
+            <li>
+              <strong>Approve a sample.</strong> Sampling takes {facts.sampling}. Check fit, weight, colour and decoration before bulk.
+            </li>
+            <li>
+              <strong>Order bulk.</strong> Minimum {product.moq}. Made in our Karachi unit, packed to your instructions and shipped worldwide.
+            </li>
+          </ul>
+          {service && (
+            <p>
+              <Link href={`/manufacturing/${service.slug}/`}>{service.label}: fabrics, methods and what to send</Link>
+            </p>
+          )}
+        </div>
+      </section>
 
       {related.length > 0 && (
         <section className="pdp-more fit band-ink" data-nav="dark" data-snap="fit" aria-labelledby="related-title">

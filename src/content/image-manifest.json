@@ -2,6 +2,11 @@
   "$comment": "Image manifest. PLACEHOLDERS until the real product shoot: every image is an Instagram reel cover from @antlerteecreativestudios. To swap one, change `src` (or drop a new file in and point `src` at it), keep the `id`, then run `npm run images`. `src` is relative to `sourceRoot` (relative to this project folder). `aspect` is the crop (W:H). `focusY` picks the vertical crop position (0 = top, 0.5 = centre, 1 = bottom), used to cut baked-in caption text. Output: public/img/<id>-<width>.avif|webp plus src/content/images.generated.json.",
   "sourceRoot": "../..",
   "images": [
+    {"id": "print-puff", "src": "CATALOGUE/_web-print/puff.jpg", "aspect": "3:4", "focusY": 0.5, "alt": "Raised blue lettering on a grey garment"},
+    {"id": "print-koi-machine", "src": "CATALOGUE/_web-print/koi-machine.jpg", "aspect": "3:4", "focusY": 0.5, "alt": "Embroidery machine stitching a koi design"},
+    {"id": "print-koi-jacket", "src": "CATALOGUE/_web-print/koi-jacket.jpg", "aspect": "3:4", "focusY": 0.5, "alt": "Black jacket with a finished koi embroidery on the back"},
+    {"id": "print-screen", "src": "CATALOGUE/_web-print/screen-print.jpg", "aspect": "3:4", "focusY": 0.5, "alt": "Screen-printed tees laid out on the print table"},
+    {"id": "print-dtf", "src": "CATALOGUE/_web-print/dtf.jpg", "aspect": "3:4", "focusY": 0.5, "alt": "DTF film being peeled from a printed garment"},
     {
       "id": "puffer-heat-worn",
       "src": "RESEARCH/instagram-thumbs/002_DezJlZvDYmX.jpg",
@@ -162,6 +167,13 @@
       "aspect": "3:4",
       "focusY": 0.4,
       "alt": "Mineral-washed blue crew sweatshirt, worn"
+    },
+    {
+      "id": "denim-joggers",
+      "src": "CATALOGUE/products/AT-070-washed-denim-joggers/D004.jpg",
+      "aspect": "3:4",
+      "focusY": 0.5,
+      "alt": "Light-blue washed denim joggers with a white drawcord"
     },
     {
       "id": "denim-custom",
