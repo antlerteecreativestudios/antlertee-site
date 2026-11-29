@@ -1046,16 +1046,21 @@ html.seen .loader {
   }
 }
 
-/* ---------- collections orbit: yellow label strip over the ink stage (pinned frame = one screen) ---------- */
+/* ---------- collections orbit: white throughout (pinned frame = one screen) ---------- */
 .orbit {
   position: relative;
   height: 100vh;
   height: 100svh;
   overflow: hidden;
-  background: var(--ink);
-  color: var(--paper);
+  background: #fff;
+  color: var(--ink);
   display: flex;
   flex-direction: column;
+}
+/* Same as the hero: when a phone's address bar hides mid-pin, the viewport grows past the pinned height. Keep that
+   strip white instead of showing the paper page underneath. */
+.pin-spacer:has(> .orbit) {
+  background: #fff;
 }
 /* Collections head: kicker + a compact display title (the section is pinned at one screen, so the title stays smaller
    than .h-section to leave the orbit its room), with the slide counter on the title's baseline. */
@@ -1123,7 +1128,7 @@ html.seen .loader {
   overflow: hidden;
   box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.45);
   will-change: transform;
-  background: var(--ink-2);
+  background: var(--paper-2);
 }
 .o-item img {
   width: 100%;
@@ -1171,14 +1176,14 @@ html.seen .loader {
   margin: 0;
 }
 .o-spec div {
-  border-top: 1px solid var(--line-inv);
+  border-top: 1px solid var(--line);
   padding-top: clamp(5px, 1.2svh, 10px);
 }
 .o-spec dt {
   font: 600 11px/1 var(--font-body);
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--mute-inv);
+  color: var(--mute);
 }
 .o-spec dd {
   margin: 5px 0 0;
@@ -1211,17 +1216,11 @@ html.seen .loader {
   width: 34px;
   height: 4px;
   border-radius: 4px;
-  background: var(--line-inv);
+  background: var(--line);
   transition: background 0.3s;
 }
 .o-dots button[aria-current="true"]::before {
-  background: var(--paper);
-}
-/* The product link sits on ink: invert its hover. */
-.orbit-in .pill:hover {
-  background: var(--paper);
-  border-color: var(--paper);
-  color: var(--ink);
+  background: var(--ink);
 }
 @media (max-width: 859.98px) {
   /* The copy (titles, spec, dots and link) takes the room it needs and the stage gets the rest: a fixed 46/54 split
@@ -3961,4 +3960,20 @@ main:focus {
   .strip-track {
     animation: none;
   }
+}
+
+/* About: the brands line is a short band, not a full screen. */
+.cw-brands {
+  display: grid;
+  gap: clamp(18px, 4svh, 36px);
+  padding-block: clamp(40px, 8svh, 80px);
+  background: var(--paper);
+  color: var(--ink);
+}
+.cw-brands .cw-title {
+  padding-inline: var(--pad);
+  font-size: clamp(30px, 4vw, 56px);
+}
+.cw-brands > :last-child {
+  min-width: 0;
 }

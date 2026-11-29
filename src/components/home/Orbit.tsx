@@ -232,7 +232,7 @@ export function Orbit() {
         aria-roledescription="carousel"
         aria-labelledby="orbit-title"
       >
-        <div className="band band-yellow band-head orbit-head" data-nav="yellow">
+        <div className="band band-head orbit-head" data-nav="light">
           <div className="orbit-head-text">
             <h2 id="orbit-title" className="orbit-h">
               Fresh off the floor<span className="orbit-dot">.</span>
@@ -242,7 +242,7 @@ export function Orbit() {
             <span>{pad(active + 1)}</span> / {pad(N)}
           </p>
         </div>
-        <div className="orbit-in" data-nav="dark">
+        <div className="orbit-in" data-nav="light">
           <div
             className="stage"
             ref={stageRef}

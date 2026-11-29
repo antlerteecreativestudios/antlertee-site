@@ -68,18 +68,14 @@ export function CollabSection() {
   );
 }
 
-/** About: "Brands we work with", the same moving line of client logos on its own screen. */
+/** About: "Brands we work with": a heading and the moving line of client logos, only as tall as they need. */
 export function BrandsSection({ headingId = "cw-brands-title" }: { headingId?: string }) {
   return (
-    <section className="cw fit-bands" data-snap="fit" aria-labelledby={headingId}>
-      <div className="band band-yellow band-head" data-nav="yellow">
-        <h2 id={headingId} className="h-section cw-title">
-          Brands we work with<span className="dot">.</span>
-        </h2>
-      </div>
-      <div className="band band-paper band-main" data-nav="light">
-        <LogoRun />
-      </div>
+    <section className="cw cw-brands" data-nav="light" data-snap="edge" aria-labelledby={headingId}>
+      <h2 id={headingId} className="h-section cw-title">
+        Brands we work with<span className="dot">.</span>
+      </h2>
+      <LogoRun />
     </section>
   );
 }
