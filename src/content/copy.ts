@@ -42,6 +42,10 @@ export const marquee = [
   "Worldwide shipping",
 ];
 
+/**
+ * Home "Built here" cards (the owner's original set), the "Fresh off the floor" orbit and the moving strip. The orbit
+ * avoids every product in "Built here"; the strip is people wearing our pieces. Specs come from products.ts.
+ */
 export const gallery: { slug: string; image: ImageId; tag: string; title: string; text: string }[] = [
   { slug: "heat-reactive-puffer", image: "puffer-heat-reactive", tag: "Outerwear", title: "Heat-reactive puffer", text: "Changes colour with heat. Imported fabrics, handcrafted." },
   { slug: "camo-reflective-bomber", image: "bomber-camo-reflective", tag: "Outerwear", title: "Camo reflective bomber", text: "3M reflective fabric, premium lining, detailed stitchwork." },
@@ -62,36 +66,47 @@ export const collections: {
 }[] = [
   {
     slug: "heat-reactive-puffer",
-    image: "puffer-heat-reactive",
+    image: "puffer-heat-worn",
     t1: "Heat-reactive",
     t2: "Puffer",
-    accent: "#ff5a36",
-    spec: [["Shell", "Heat-reactive, imported"], ["Build", "Handcrafted, quilted"], ["Season", "Winter 26–27"], ["MOQ", facts.moqPuffer]],
-  },
-  {
-    slug: "oversized-acid-wash-tee",
-    image: "tee-acid-220",
-    t1: "Acid-wash",
-    t2: "Tee",
-    accent: "#8fb3c9",
-    spec: [["Fabric", "100% combed cotton"], ["Weight", "220 GSM jersey"], ["Fit", "Oversized"], ["MOQ", `${facts.moq} / colour`]],
-  },
-  {
-    slug: "heavyweight-oversized-hoodie",
-    image: "hoodie-acid-print",
-    t1: "Heavyweight",
-    t2: "Hoodie",
-    accent: "#ffe500",
-    spec: [["Weight", "450+ GSM"], ["Finish", "Embroidery + screen"], ["Fit", "Oversized"], ["Proof", facts.proofHoodieExport]],
+    accent: "#ff7a5c",
+    spec: [["Shell", "Heat-reactive, imported"], ["Build", "Handcrafted, quilted"], ["Delivery", `${facts.turnaroundPuffer} (pre-order)`], ["MOQ", facts.moqPuffer]],
   },
   {
     slug: "mineral-wash-crew",
     image: "sweat-mineral",
     t1: "Mineral-wash",
     t2: "Crew",
-    accent: "#b9a58c",
-    spec: [["Wash", "Acid / mineral"], ["Weight", "Heavy GSM"], ["Fit", "Oversized"], ["MOQ", `${facts.moq} / colour`]],
+    accent: "#9fb4ff",
+    spec: [["Wash", "Acid or mineral"], ["Weight", "Custom GSM"], ["Fit", "Regular or oversized"], ["MOQ", `${facts.moq} / colour`]],
   },
+  {
+    slug: "hybrid-quilted-jacket",
+    image: "jacket-hybrid-quilted",
+    t1: "Hybrid",
+    t2: "Quilted jacket",
+    accent: "#8fa6d9",
+    spec: [["Body", "Quilted, padded"], ["Sleeves & hood", "Fleece"], ["Closure", "Full zip"], ["MOQ", `${facts.moq} / colour`]],
+  },
+  {
+    slug: "colour-block-hoodie",
+    image: "valour-colourblock-hoodie",
+    t1: "Colour-block",
+    t2: "Hoodie",
+    accent: "#7fbf8f",
+    spec: [["Construction", "Cut & sew colour blocking"], ["Decoration", "Embroidery"], ["Fit", "Oversized"], ["MOQ", `${facts.moq} / colour`]],
+  },
+];
+
+/** Home moving strip: our pieces worn, mostly the reflective ones. Decorative, so no links. No flat lays. */
+export const strip: ImageId[] = [
+  "hoodie-dream-reflective",
+  "puffer-rainbow-smiley",
+  "camo-hoodie-neon",
+  "puffer-white-reflective",
+  "coord-camo-reflective",
+  "camo-hoodie-flash",
+  "puffer-grey-worn",
 ];
 
 /**

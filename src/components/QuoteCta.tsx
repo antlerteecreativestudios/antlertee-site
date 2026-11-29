@@ -5,7 +5,6 @@ import { contact, whatsappLink } from "@/content/site";
 export function QuoteCta({ title = "Got a design?\nWe'll build it" }: { title?: string }) {
   return (
     <section className="cta-b fit" data-nav="yellow" data-snap="fit" aria-labelledby="cta-title">
-      <p className="br">Start your next drop</p>
       <h2 id="cta-title">
         {title.split("\n").map((line, i) => (
           <span key={line} style={{ display: "block" }}>

@@ -1,5 +1,6 @@
 "use client";
 
+import { trackLead } from "@/lib/track";
 import { useSearchParams } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
 import { LeadFileDrop, useLeadFiles } from "@/components/uploads/LeadFiles";
@@ -129,6 +130,7 @@ export function QuoteForm({ products }: { products: Product[] }) {
     });
     const href = whatsappLink(whatsappMessage(compose(v, products).body, info));
     const opened = goToWhatsApp(tab, href);
+    trackLead("quote_form");
     if (info.reference) clearDraft();
     setPhase({ kind: "sent", info, href, opened });
     requestAnimationFrame(() => okRef.current?.focus());
@@ -159,6 +161,7 @@ export function QuoteForm({ products }: { products: Product[] }) {
     if (choice === "email") {
       const href = mailtoLink(compose(values, products).subject, compose(values, products).body);
       setEmailHref(href);
+      trackLead("quote_form");
       window.location.href = href;
       return;
     }

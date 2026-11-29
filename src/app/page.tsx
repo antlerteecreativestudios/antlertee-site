@@ -1,4 +1,5 @@
 import { ClientWork } from "@/components/home/ClientWork";
+import { FloorStrip } from "@/components/home/FloorStrip";
 import { HomeHero } from "@/components/home/HomeHero";
 import { Orbit } from "@/components/home/Orbit";
 import { ProcessProof } from "@/components/home/ProcessProof";
@@ -12,8 +13,8 @@ import { pageMeta } from "@/lib/meta";
 import { jsonLdScript } from "@/lib/json-ld";
 
 export const metadata = pageMeta({
-  title: `${brand.name}: private-label streetwear manufacturer, Karachi`,
-  description: `Yarn to pack. Heavyweight knitwear, fleece, outerwear and denim with in-house print, embroidery and specialised washes. MOQ ${facts.moqLong}, worldwide shipping.`,
+  title: "Private-label streetwear manufacturer in Pakistan | Antlertee",
+  description: `Custom hoodies, tees and jackets for clothing brands, made in Karachi. Print, embroidery and washes in-house. MOQ ${facts.moq}, shipped worldwide.`,
   path: "/",
   absoluteTitle: true,
 });
@@ -39,6 +40,7 @@ export default async function HomePage() {
       <HomeHero />
       <Statement />
       <WorkGallery />
+      <FloorStrip />
       <Orbit />
       <Rack
         products={products.filter((p) => p.featured)}

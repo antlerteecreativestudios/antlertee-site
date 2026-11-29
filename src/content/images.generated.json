@@ -1,4 +1,12 @@
 {
+  "puffer-heat-worn": {
+    "width": 720,
+    "height": 960,
+    "widths": [
+      360,
+      720
+    ]
+  },
   "puffer-heat-reactive": {
     "width": 640,
     "height": 853,
@@ -339,6 +347,62 @@
     "widths": [
       360,
       520
+    ]
+  },
+  "jersey-warriors": {
+    "width": 720,
+    "height": 960,
+    "widths": [
+      360,
+      720
+    ]
+  },
+  "hoodie-dream-reflective": {
+    "width": 720,
+    "height": 960,
+    "widths": [
+      360,
+      720
+    ]
+  },
+  "puffer-white-reflective": {
+    "width": 720,
+    "height": 960,
+    "widths": [
+      360,
+      720
+    ]
+  },
+  "puffer-rainbow-smiley": {
+    "width": 720,
+    "height": 960,
+    "widths": [
+      360,
+      720
+    ]
+  },
+  "camo-hoodie-neon": {
+    "width": 720,
+    "height": 960,
+    "widths": [
+      360,
+      720
+    ]
+  },
+  "camo-hoodie-flash": {
+    "width": 720,
+    "height": 960,
+    "widths": [
+      360,
+      720
+    ]
+  },
+  "puffer-grey-worn": {
+    "width": 720,
+    "height": 960,
+    "widths": [
+      360,
+      720
     ]
   }
 }

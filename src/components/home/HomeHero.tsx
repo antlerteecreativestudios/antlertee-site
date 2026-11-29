@@ -2,7 +2,9 @@ import Link from "next/link";
 import { YarnToPack } from "@/components/process/YarnToPack";
 import { hero } from "@/content/copy";
 
-/** Home hero: the headline beside the auto-playing "Yarn to pack." animation (knit, cut, stitch, wash, print, pack). */
+/**
+ * Home hero: the headline beside the auto-playing "Yarn to pack." animation (knit, cut, stitch, wash, print, pack).
+ */
 export function HomeHero() {
   return (
     <section className="pr-hero home-hero" data-nav="dark" data-snap="fit" aria-labelledby="hero-title">

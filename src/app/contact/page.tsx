@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/PageHero";
 import { Suspense } from "react";
 import { QuoteForm } from "@/components/QuoteForm";
 import { contact, facts, whatsappLink } from "@/content/site";
@@ -5,7 +6,7 @@ import { getProducts } from "@/lib/cms/content";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata = pageMeta({
-  title: "Get a quote: private-label garment manufacturing",
+  title: "Get a clothing manufacturing quote",
   description: `Request a quote from Antlertee Creative Studios. Tell us the product, quantity and deadline; we reply on WhatsApp (${contact.whatsappDisplay}) or email. MOQ ${facts.moqLong}.`,
   path: "/contact/",
 });
@@ -23,21 +24,14 @@ function FormFallback() {
 }
 
 /*
- * Two colour zones: an ink hero band (headline and the four ways to reach us, so the top of the page fits one screen)
+ * Two colour zones: a footage hero (headline and the four ways to reach us, so the top of the page fits one screen)
  * and the paper band that holds the quote form (a form is inherently long, so it scrolls normally).
  */
 export default async function ContactPage() {
   const products = await getProducts();
   return (
     <>
-      <section className="ct-hero band-ink" data-nav="dark" data-snap="fit" aria-labelledby="contact-title">
-        <p className="br kicker">Get a quote</p>
-        <h1 id="contact-title" className="h-page ct-title">
-          Start your drop<span className="dot">.</span>
-        </h1>
-        <p className="lead">
-          Tell us what you want to make. We will come back with fabric options, sampling and a price for your quantity.
-        </p>
+      <PageHero id="contact-title" title="Start your drop" line="Send the idea. We send back the price." clip="acid-hoodie">
         <dl className="ct-facts">
           <div>
             <dt className="br">WhatsApp</dt>
@@ -64,7 +58,7 @@ export default async function ContactPage() {
             <dd>Karachi, Pakistan. Shipping worldwide.</dd>
           </div>
         </dl>
-      </section>
+      </PageHero>
 
       <section className="ct-form band-paper" data-nav="light" data-snap="edge" aria-label="Quote form">
         <div className="ct-form-in">

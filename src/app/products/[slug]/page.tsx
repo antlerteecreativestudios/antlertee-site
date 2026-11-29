@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Params) {
   if (!product) return {};
   const img = await slotImage(product.image);
   return pageMeta({
-    title: product.seoTitle ?? `${product.name} (${product.sub}): private-label manufacturing`,
+    title: product.seoTitle ?? `${product.name} manufacturer`,
     description: product.seoDescription ?? `${product.description} MOQ ${product.moq}.`,
     path: `/products/${product.slug}/`,
     image: { url: img.src, width: img.width, height: img.height, alt: img.alt },

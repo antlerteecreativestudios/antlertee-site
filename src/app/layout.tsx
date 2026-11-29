@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   metadataBase,
   title: {
     default: `${brand.name}: private-label streetwear manufacturer, Karachi`,
-    template: `%s | ${brand.name}`,
+    template: `%s | Antlertee`,
   },
   description: brand.description,
   applicationName: brand.name,

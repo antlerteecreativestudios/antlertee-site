@@ -105,16 +105,12 @@ export function TechPackSection() {
           <div className="tph-in">
             <div className="tph-left">
               <header className="tph-head">
-                <p className="br kicker tph-kicker">Process &nbsp;·&nbsp; Tech pack to bulk</p>
                 <h1 id="process-title" className="tph-title">
                   Build your
                   <br />
                   tech pack<span className="dot">.</span>
                 </h1>
-                <p className="tph-lead">
-                  Pick the garment, fabric, colour, wash and artwork. Send it to us on WhatsApp ({contact.whatsappDisplay}) or email and we
-                  reply with options and a price.
-                </p>
+                <p className="tph-lead">Pick it. Spec it. Send it. We price it.</p>
                 <a className="tph-how" href="#how-it-works">
                   How it works ↓
                 </a>

@@ -11,8 +11,7 @@ export default function NotFound() {
   return (
     <section className="nf fit-bands" data-snap="fit" aria-labelledby="nf-title">
       <div className="band band-ink band-main nf-main" data-nav="dark">
-        <p className="br kicker">Error 404 &nbsp;·&nbsp; Off the rack</p>
-        <h1 id="nf-title" className="h-page" style={{ marginTop: 18 }}>
+        <h1 id="nf-title" className="h-page">
           Dropped
           <br />a stitch<span className="dot">.</span>
         </h1>

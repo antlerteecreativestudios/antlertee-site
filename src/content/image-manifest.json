@@ -3,6 +3,13 @@
   "sourceRoot": "../..",
   "images": [
     {
+      "id": "puffer-heat-worn",
+      "src": "RESEARCH/instagram-thumbs/002_DezJlZvDYmX.jpg",
+      "aspect": "3:4",
+      "focusY": 0.4,
+      "alt": "Heat-reactive puffer worn outdoors, two red handprints showing on the front"
+    },
+    {
       "id": "puffer-heat-reactive",
       "src": "RESEARCH/instagram-thumbs/032_DRNF9IyDKxM.jpg",
       "aspect": "3:4",
@@ -302,6 +309,55 @@
       "aspect": "3:4",
       "focusY": 0.3,
       "alt": "Garment-dyed green tee with a multi-colour back print, worn in a gym"
+    },
+    {
+      "id": "jersey-warriors",
+      "src": "CATALOGUE/products/AT-073-basketball-kit-warriors/D009.jpg",
+      "aspect": "3:4",
+      "focusY": 0.5,
+      "alt": "Green and gold sublimated basketball jersey, number 35, laid flat"
+    },
+    {
+      "id": "hoodie-dream-reflective",
+      "src": "CATALOGUE/products/AT-051-reflective-back-hoodie-dream/D028.jpg",
+      "aspect": "3:4",
+      "focusY": 0.45,
+      "alt": "Black hoodie with a large rainbow reflective DREAM print across the back"
+    },
+    {
+      "id": "puffer-white-reflective",
+      "src": "CATALOGUE/products/AT-061-white-reflective-puffer/D021.jpg",
+      "aspect": "3:4",
+      "focusY": 0.4,
+      "alt": "White reflective puffer jacket with a black panel, worn"
+    },
+    {
+      "id": "puffer-rainbow-smiley",
+      "src": "CATALOGUE/products/AT-060-rainbow-reflective-puffer-smiley/D024.jpg",
+      "aspect": "3:4",
+      "focusY": 0.45,
+      "alt": "Rainbow reflective puffer with a smiley print, worn at night"
+    },
+    {
+      "id": "camo-hoodie-neon",
+      "src": "CATALOGUE/products/AT-057-camo-reflective-hoodie-and-joggers/D013.jpg",
+      "aspect": "3:4",
+      "focusY": 0.55,
+      "alt": "Camo reflective hoodie and joggers worn at night in front of neon signs"
+    },
+    {
+      "id": "camo-hoodie-flash",
+      "src": "CATALOGUE/products/AT-057-camo-reflective-hoodie-and-joggers/D018.jpg",
+      "aspect": "3:4",
+      "focusY": 0.55,
+      "alt": "The camo reflective set glowing white under camera flash at night"
+    },
+    {
+      "id": "puffer-grey-worn",
+      "src": "CATALOGUE/products/AT-067-puffer-grey-and-black/I105.jpg",
+      "aspect": "3:4",
+      "focusY": 0.5,
+      "alt": "Grey and black puffer jacket worn against a floral wall"
     }
   ]
 }

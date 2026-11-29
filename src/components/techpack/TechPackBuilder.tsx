@@ -1,5 +1,6 @@
 "use client";
 
+import { trackLead } from "@/lib/track";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { flushSync } from "react-dom";
 import { LeadFileDrop, useLeadFiles } from "@/components/uploads/LeadFiles";
@@ -206,6 +207,7 @@ export default function TechPackBuilder() {
     const { subject, body } = composeTechPack(data);
     const href = mailtoLink(subject, `${body}\n\nI will attach my artwork files and the printed tech pack as a PDF here.`);
     setSent({ href });
+    trackLead("tech_pack_builder");
     window.location.href = href;
   };
 
@@ -236,6 +238,7 @@ export default function TechPackBuilder() {
     // The saved copy holds the full tech pack, so the message only needs to say what it is.
     const href = whatsappLink(whatsappMessage(composeTechPack(data).body, info));
     const opened = goToWhatsApp(tab, href);
+    trackLead("tech_pack_builder");
     setPhase({ kind: "sent", info, href, opened });
     requestAnimationFrame(() => okRef.current?.focus());
   };

@@ -242,7 +242,7 @@ export function Orbit() {
             <span>{pad(active + 1)}</span> / {pad(N)}
           </p>
         </div>
-        <div className="orbit-in" data-nav="light">
+        <div className="orbit-in" data-nav="dark">
           <div
             className="stage"
             ref={stageRef}

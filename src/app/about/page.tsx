@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/PageHero";
 import { ClientWorkAbout } from "@/components/home/ClientWork";
 import { Picture } from "@/components/Picture";
 import { QuoteCta } from "@/components/QuoteCta";
@@ -7,7 +8,7 @@ import { facts } from "@/content/site";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata = pageMeta({
-  title: "About: a Karachi studio that builds garments, yarn to pack",
+  title: "About our Karachi garment factory",
   description:
     "Antlertee Creative Studios started with a college dropout and a clothing brand and grew into its own manufacturing unit in Karachi: fabric, cut and sew, print, embroidery, washes, QC and shipping.",
   path: "/about/",
@@ -27,15 +28,12 @@ const stats = [
 export default function AboutPage() {
   return (
     <>
-      <section className="page-hero dark" data-nav="dark" data-snap="fit" aria-labelledby="about-title">
-        <p className="br kicker">About</p>
-        <h1 id="about-title" className="h-page" style={{ marginTop: 18 }}>
-          Built from
-          <br />
-          the floor up<span className="dot">.</span>
-        </h1>
-        <p className="lead">{about.intro}</p>
-      </section>
+      <PageHero
+        id="about-title"
+        title={<>Built from<br />the floor up</>}
+        line="Started with a dropout. Now it runs our own floor."
+        clip="knitting"
+      />
 
       <section className="ab-story fit-bands" data-snap="fit" aria-labelledby="story-title">
         <div className="band band-paper band-main" data-nav="light">

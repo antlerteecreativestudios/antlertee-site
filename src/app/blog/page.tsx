@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/PageHero";
 import Link from "next/link";
 import { Picture } from "@/components/Picture";
 import { QuoteCta } from "@/components/QuoteCta";
@@ -9,7 +10,7 @@ import { pageMeta } from "@/lib/meta";
 import { jsonLdScript } from "@/lib/json-ld";
 
 export const metadata = pageMeta({
-  title: "Blog: private-label garment manufacturing, explained",
+  title: "Clothing manufacturing guides for brands",
   description:
     "Plain-English guides from a Karachi garment studio: tech packs, GSM, washes and how a private-label order runs from sample to bulk.",
   path: "/blog/",
@@ -33,15 +34,12 @@ export default async function BlogPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(blogJsonLd(posts)) }} />
-      <section className="page-hero dark" data-nav="dark" data-snap="fit" aria-labelledby="blog-title">
-        <p className="br kicker">Blog</p>
-        <h1 id="blog-title" className="h-page" style={{ marginTop: 18 }}>
-          Made
-          <br />
-          clear<span className="dot">.</span>
-        </h1>
-        <p className="lead">Plain-English guides for brands making their first, or next, drop: what to send, what to ask and what to expect.</p>
-      </section>
+      <PageHero
+        id="blog-title"
+        title={<>Made<br />clear</>}
+        line="Learn it before your factory bills you for it."
+        clip="night-set"
+      />
 
       <section className="section" data-nav="light" data-snap="edge" aria-label="All posts">
         <ul className="blog-grid">

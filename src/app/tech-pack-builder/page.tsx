@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/PageHero";
 import Link from "next/link";
 import { Faq } from "@/components/Faq";
 import { QuoteCta } from "@/components/QuoteCta";
@@ -7,7 +8,7 @@ import { jsonLdScript } from "@/lib/json-ld";
 
 export const metadata = pageMeta({
   title: "Free tech pack builder for clothing brands",
-  description: `Build a clothing tech pack in about three minutes: garment, fit, fabric and GSM, colours, artwork, sizes and labels. Free, no sign-up, from a Karachi garment manufacturer. MOQ ${facts.moqLong}.`,
+  description: "Build a clothing tech pack in about three minutes: garment, fit, fabric, GSM, artwork, sizes and labels. Free, no sign-up, printable sheet.",
   path: "/tech-pack-builder/",
 });
 
@@ -90,17 +91,12 @@ export default function TechPackBuilderPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(jsonLd) }} />
-      <section className="page-hero dark" data-nav="dark" data-snap="fit" aria-labelledby="tpb-title">
-        <p className="br kicker">Free tool</p>
-        <h1 id="tpb-title" className="h-page" style={{ marginTop: 18 }}>
-          Tech pack
-          <br />
-          builder<span className="dot">.</span>
-        </h1>
-        <p className="lead">
-          Build a clothing tech pack in about three minutes. Eight short steps, no sign-up, and a printable sheet at the end that any
-          factory can quote from.
-        </p>
+      <PageHero
+        id="tpb-title"
+        title={<>Tech pack<br />builder</>}
+        line="Eight steps. Three minutes. No sign-up."
+        clip="washed-sweats"
+      >
         <p style={{ marginTop: 28, display: "flex", gap: 12, flexWrap: "wrap" }}>
           <Link className="pill solid lg" href="/process/#build-tech-pack">
             Build my tech pack
@@ -109,7 +105,7 @@ export default function TechPackBuilderPage() {
             I already have one
           </Link>
         </p>
-      </section>
+      </PageHero>
 
       <section className="section" data-nav="light" data-snap="edge" aria-labelledby="tpb-what">
         <div className="prose-lg">

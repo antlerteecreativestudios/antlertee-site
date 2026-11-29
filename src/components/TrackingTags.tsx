@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import Script from "next/script";
 import { useEffect, useRef } from "react";
 import { CONNECTIONS, type ActiveConnections } from "@/lib/connections";
+import { trackLead } from "@/lib/track";
 
 /**
  * Tracking tags switched on in the admin (Settings → Connections). Public pages only: never on /admin. Every id was
@@ -30,6 +31,17 @@ export function TrackingTags({ ids }: { ids: ActiveConnections }) {
     w.fbq?.("track", "PageView");
     w.ttq?.page?.();
   }, [path]);
+  // Plain WhatsApp and email links anywhere on the public site count as contact clicks.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const href = (e.target as Element | null)?.closest?.("a[href]")?.getAttribute("href") ?? "";
+      if (window.location.pathname.startsWith("/admin")) return;
+      if (href.startsWith("https://wa.me/")) trackLead("whatsapp_link");
+      else if (href.startsWith("mailto:")) trackLead("email_link");
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
   if (path.startsWith("/admin")) return null;
   const ok = (key: keyof ActiveConnections): string | null => {
     const id = ids[key];

@@ -1,5 +1,6 @@
 "use client";
 
+import { trackLead } from "@/lib/track";
 import { useRef, useState, type FormEvent } from "react";
 import { LeadFileDrop, useLeadFiles } from "@/components/uploads/LeadFiles";
 import { contact, facts, mailtoLink, whatsappLink } from "@/content/site";
@@ -108,6 +109,7 @@ export function SendTechPack({ onBuild }: { onBuild: () => void }) {
     });
     const href = whatsappLink(whatsappMessage(compose(values).body, info));
     const opened = goToWhatsApp(tab, href);
+    trackLead("tech_pack_upload");
     if (info.reference) clearDraft();
     setPhase({ kind: "sent", info, href, opened });
     requestAnimationFrame(() => okRef.current?.focus());
@@ -143,6 +145,7 @@ export function SendTechPack({ onBuild }: { onBuild: () => void }) {
     const { subject, body } = compose(values);
     const href = mailtoLink(subject, `${body}\n\nMy tech pack files are attached.`);
     setEmailHref(href);
+    trackLead("tech_pack_upload");
     window.location.href = href;
   };
 

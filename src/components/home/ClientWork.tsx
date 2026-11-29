@@ -8,10 +8,40 @@ import { CollabLockup } from "./CollabLockup";
  * collab = ink label strip over paper, hard garments = paper strip over an ink stage, brands = yellow strip over paper.
  */
 
-/** Home: "Antlertee x Spotify": lockup, short text and three photos of the jackets. */
+/**
+ * The client logos, each on the colour it was supplied on, running past in one continuous line. The set is drawn
+ * twice so the loop has no seam; the copy is hidden from screen readers. Hover or focus pauses it; reduced motion
+ * shows the single set as a still, wrapped row (CSS).
+ */
+function LogoRun() {
+  const tiles = (copy: boolean) =>
+    brandLogos.map((b) => (
+      <li key={`${b.file}${copy ? "-copy" : ""}`} style={{ background: b.bg }} aria-hidden={copy || undefined}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- small client logo files */}
+        <img
+          src={`/brand/clients/${b.file}.jpg`}
+          alt={copy ? "" : b.name}
+          width={b.w}
+          height={b.h}
+          loading="lazy"
+          decoding="async"
+        />
+      </li>
+    ));
+  return (
+    <div className="logo-run">
+      <ul className="logo-track" aria-label="Brands we work with">
+        {tiles(false)}
+        {tiles(true)}
+      </ul>
+    </div>
+  );
+}
+
+/** Home: "Antlertee x Spotify" (lockup, short text, three photos of the jackets) with the moving line of client logos along the bottom. */
 export function CollabSection() {
   return (
-    <section className="cw fit-bands" data-snap="fit" aria-labelledby="cw-spot-title">
+    <section className="cw cw-has-logos fit-bands" data-snap="fit" aria-labelledby="cw-spot-title">
       <div className="band band-ink band-head" data-nav="dark">
         <h2 id="cw-spot-title" className="h-section cw-title">
           Featured collab<span className="dot">.</span>
@@ -32,12 +62,13 @@ export function CollabSection() {
             ))}
           </ul>
         </div>
+        <LogoRun />
       </div>
     </section>
   );
 }
 
-/** "Brands we work with": one tile per client logo, on the colour each logo was supplied on. */
+/** About: "Brands we work with", the same moving line of client logos on its own screen. */
 export function BrandsSection({ headingId = "cw-brands-title" }: { headingId?: string }) {
   return (
     <section className="cw fit-bands" data-snap="fit" aria-labelledby={headingId}>
@@ -47,14 +78,7 @@ export function BrandsSection({ headingId = "cw-brands-title" }: { headingId?: s
         </h2>
       </div>
       <div className="band band-paper band-main" data-nav="light">
-        <ul className="cw-logos">
-          {brandLogos.map((b) => (
-            <li key={b.file} style={{ background: b.bg }}>
-              {/* eslint-disable-next-line @next/next/no-img-element -- small client logo files */}
-              <img src={`/brand/clients/${b.file}.jpg`} alt={b.name} width={b.w} height={b.h} loading="lazy" decoding="async" />
-            </li>
-          ))}
-        </ul>
+        <LogoRun />
       </div>
     </section>
   );
@@ -91,14 +115,9 @@ export function HardGarmentsSection() {
   );
 }
 
-/** Home page client work: the Spotify collab, then the brands we make for. */
+/** Home page client work: the Spotify collab with the brands we make for, as one screen. */
 export function ClientWork() {
-  return (
-    <>
-      <CollabSection />
-      <BrandsSection />
-    </>
-  );
+  return <CollabSection />;
 }
 
 /** About page client work: the Valour pieces, then the full brand wall. */

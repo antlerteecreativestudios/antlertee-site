@@ -853,6 +853,15 @@ html.seen .loader {
   padding-bottom: clamp(32px, 7svh, 96px);
   text-align: center;
 }
+/* Footage behind the statement: one even scrim, since the text sits in the middle of the frame. */
+.statement-film {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.statement-film .mh-media::after {
+  background: rgba(13, 12, 11, 0.66);
+}
 .statement-text {
   max-width: 1200px;
   text-wrap: balance;
@@ -861,6 +870,7 @@ html.seen .loader {
 }
 .marquee {
   background: var(--yellow);
+  color: var(--ink);
   overflow: hidden;
   border-block: 1.5px solid var(--ink);
 }
@@ -890,12 +900,12 @@ html.seen .loader {
 
 /* ---------- work gallery ---------- */
 .work {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--paper);
+  color: var(--ink);
   overflow: hidden;
 }
 .work-in {
-  --work-extra: 0px; /* phones add the stacked heading copy and the swipe hint */
+  --work-extra: 0px; /* phones add the stacked heading copy */
   min-height: 100vh;
   min-height: 100svh;
   display: flex;
@@ -913,7 +923,7 @@ html.seen .loader {
 }
 .work-head p {
   max-width: 30ch;
-  color: #a9a39b;
+  color: #5f5a54;
   line-height: 1.5;
 }
 .track {
@@ -933,6 +943,7 @@ html.seen .loader {
   border-radius: 18px;
   overflow: hidden;
   background: var(--ink-2);
+  color: var(--paper);
   flex: none;
   text-decoration: none;
 }
@@ -985,30 +996,32 @@ html.seen .loader {
 .track-wrap:focus-visible {
   outline-offset: -4px;
 }
-.swipe-hint {
-  display: none;
-  padding: 0 var(--pad);
-  color: var(--mute-inv);
+.work .track-wrap {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--pad);
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
 }
-/* Swipe mode: reduced motion and landscape phones (the same query as SCROLL_QUERY in WorkGallery.tsx); everyone else
-   gets the pinned row. */
-@media (prefers-reduced-motion: reduce), (max-height: 519.98px) {
-  .work .track-wrap {
-    overflow-x: auto;
-    overflow-y: hidden;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--pad);
-    overscroll-behavior-x: contain;
-    scrollbar-width: thin;
-    scrollbar-color: var(--yellow) transparent;
-    padding-bottom: 14px;
-  }
-  .work .card {
-    scroll-snap-align: start;
-  }
-  .work .swipe-hint {
-    display: block;
-  }
+.work .card {
+  scroll-snap-align: start;
+}
+.work-arrows {
+  display: flex;
+  gap: 8px;
+}
+.work-arrows button {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--ink);
+  border-radius: 99px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.work-arrows button:hover {
+  background: var(--yellow);
 }
 @media (max-width: 859.98px) {
   .work-in {
@@ -1033,13 +1046,14 @@ html.seen .loader {
   }
 }
 
-/* ---------- collections orbit: yellow label strip over the paper stage (pinned frame = one screen) ---------- */
+/* ---------- collections orbit: yellow label strip over the ink stage (pinned frame = one screen) ---------- */
 .orbit {
   position: relative;
   height: 100vh;
   height: 100svh;
   overflow: hidden;
-  background: var(--paper);
+  background: var(--ink);
+  color: var(--paper);
   display: flex;
   flex-direction: column;
 }
@@ -1109,7 +1123,7 @@ html.seen .loader {
   overflow: hidden;
   box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.45);
   will-change: transform;
-  background: var(--paper-2);
+  background: var(--ink-2);
 }
 .o-item img {
   width: 100%;
@@ -1157,14 +1171,14 @@ html.seen .loader {
   margin: 0;
 }
 .o-spec div {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--line-inv);
   padding-top: clamp(5px, 1.2svh, 10px);
 }
 .o-spec dt {
   font: 600 11px/1 var(--font-body);
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--mute);
+  color: var(--mute-inv);
 }
 .o-spec dd {
   margin: 5px 0 0;
@@ -1197,11 +1211,17 @@ html.seen .loader {
   width: 34px;
   height: 4px;
   border-radius: 4px;
-  background: var(--line);
+  background: var(--line-inv);
   transition: background 0.3s;
 }
 .o-dots button[aria-current="true"]::before {
-  background: var(--ink);
+  background: var(--paper);
+}
+/* The product link sits on ink: invert its hover. */
+.orbit-in .pill:hover {
+  background: var(--paper);
+  border-color: var(--paper);
+  color: var(--ink);
 }
 @media (max-width: 859.98px) {
   /* The copy (titles, spec, dots and link) takes the room it needs and the stage gets the rest: a fixed 46/54 split
@@ -3339,6 +3359,25 @@ main:focus {
 .cw-spot-grid img {
   height: clamp(130px, 50svh, 540px);
 }
+/* Home: the collab and the client logos share one screen, so the jackets and the logo tiles both step down. */
+.cw-has-logos .band-main {
+  gap: clamp(16px, 4svh, 48px);
+}
+.cw-has-logos .cw-spot-grid img {
+  height: clamp(110px, 36svh, 420px);
+}
+.cw-has-logos .logo-track li {
+  width: clamp(150px, 15vw, 260px);
+  max-height: 18svh;
+}
+@media (max-width: 859.98px) {
+  .cw-has-logos .cw-spot-grid img {
+    height: clamp(90px, 20svh, 300px);
+  }
+  .cw-has-logos .logo-track li {
+    max-height: 13svh;
+  }
+}
 /* Antlertee x Spotify lockup */
 .cl {
   display: flex;
@@ -3424,28 +3463,65 @@ main:focus {
     height: clamp(90px, 20svh, 300px);
   }
 }
-/* Brands: logo tiles in rows of five (nine tiles: the last row is centred), three across on phones. */
-.cw-logos {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: clamp(8px, 1.2vw, 18px);
-  max-width: 1500px;
-  width: 100%;
-  margin: 0 auto;
+/* Brands: one continuous line of logo tiles, edge to edge. The track holds the set twice plus one trailing gap, so
+   moving it by half is exactly one set and the loop has no seam. */
+.logo-run {
+  --gap: clamp(10px, 1.4vw, 20px);
+  width: calc(100% + 2 * var(--pad));
+  margin-inline: calc(-1 * var(--pad));
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
 }
-.cw-logos li {
-  --cols: 5;
+.logo-track {
+  display: flex;
+  gap: var(--gap);
+  width: max-content;
+  padding-inline-end: var(--gap);
+  animation: logo-run 48s linear infinite;
+}
+.logo-run:hover .logo-track,
+.logo-run:focus-within .logo-track {
+  animation-play-state: paused;
+}
+@keyframes logo-run {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.logo-track li {
   display: grid;
   place-items: center;
-  flex: 0 0 calc((100% - (var(--cols) - 1) * clamp(8px, 1.2vw, 18px)) / var(--cols));
+  flex: 0 0 auto;
+  width: clamp(240px, 24vw, 400px);
   aspect-ratio: 16 / 10;
-  max-height: 26svh;
-  padding: clamp(8px, 1.2vw, 18px);
+  max-height: 34svh;
+  padding: clamp(10px, 1.4vw, 22px);
   border-radius: 14px;
   overflow: hidden;
 }
-.cw-logos img {
+@media (prefers-reduced-motion: reduce) {
+  .logo-run {
+    width: 100%;
+    margin-inline: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .logo-track {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    padding: 0;
+    animation: none;
+  }
+  .logo-track li {
+    width: clamp(140px, 18vw, 280px);
+  }
+  .logo-track li[aria-hidden="true"] {
+    display: none;
+  }
+}
+.logo-track img {
   display: block;
   max-width: 100%;
   max-height: 100%;
@@ -3467,15 +3543,6 @@ main:focus {
   .cw-pieces img {
     height: clamp(90px, 24svh, 300px);
   }
-  .cw-logos li {
-    --cols: 3;
-    max-height: 18svh;
-  }
-}
-@media (max-width: 480px) {
-  .cw-logos li {
-    padding: 6px;
-  }
 }
 /* Short screens: the second line of each caption goes first. */
 @media (max-height: 600px) {
@@ -3485,12 +3552,13 @@ main:focus {
 }
 
 /* ---------- process page: how it works, one screen per step ---------- */
+/* "How it works" opener: print-floor footage under an ink scrim (see .statement-film). */
 .hiw-intro {
-  background: var(--yellow);
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
 }
-.hiw-intro .kicker {
-  color: var(--ink);
+.hiw-intro .hiw-lead {
+  color: #e2ddd4;
 }
 .hiw-big {
   margin-top: clamp(8px, 2svh, 18px);
@@ -3645,12 +3713,6 @@ main:focus {
 
 
 /* ---------- contact, credits, 404 ---------- */
-.ct-hero {
-  padding: var(--nav-clear-top) var(--pad) clamp(18px, 4.4svh, 52px);
-}
-.ct-title {
-  margin-top: clamp(8px, 2svh, 18px);
-}
 .ct-facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3765,5 +3827,138 @@ main:focus {
   }
   .tph .tp-tab-x {
     display: none;
+  }
+}
+
+/* One left edge on every page: content runs between --pad, lined up with the logo. Reading columns and forms keep
+   their own width. */
+.wd,
+.pdp-page .pdp,
+.ab-story-grid,
+.ab-floor-grid,
+.ab-stats dl,
+.cw-spot,
+.cw-pieces,
+.cw-logos,
+.hiw-grid,
+.hiw-stages,
+.ct-facts,
+.cr-list {
+  max-width: none;
+  margin-inline: 0;
+}
+
+/* Inner-page heroes: full-bleed footage under the floating header, headline anchored bottom-left on the --pad edge.
+   Two scrims keep text readable whatever the frame: a short one at the top for the nav, a deep one at the bottom. */
+.media-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  justify-content: flex-end;
+  padding-bottom: clamp(28px, 8svh, 96px);
+  background: var(--ink);
+  color: var(--paper);
+}
+.mh-media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.mh-media img,
+.mh-media video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mh-media video {
+  opacity: 0;
+  transition: opacity 1.2s var(--ease-out);
+}
+.mh-media video.on {
+  opacity: 1;
+}
+.mh-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(13, 12, 11, 0.62), rgba(13, 12, 11, 0) 26%),
+    linear-gradient(to top, rgba(13, 12, 11, 0.92), rgba(13, 12, 11, 0.66) 40%, rgba(13, 12, 11, 0.18) 78%);
+}
+.mh-copy {
+  width: 100%;
+}
+.media-hero .h-page {
+  font-size: clamp(58px, min(13vw, 21svh), 240px);
+}
+.media-hero .lead {
+  color: #e2ddd4;
+}
+.media-hero .ct-facts {
+  margin-top: clamp(20px, 5svh, 56px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mh-media video {
+    display: none;
+  }
+}
+
+/* Home moving strip: full-height pieces drifting sideways under one centred headline. */
+.strip {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: var(--nav-clear) var(--pad) var(--fit-pad);
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--paper);
+}
+.strip-run {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.strip-run::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(13, 12, 11, 0.5);
+}
+.strip-track {
+  display: flex;
+  height: 100%;
+  width: max-content;
+  animation: strip-run 110s linear infinite;
+}
+.strip-track picture {
+  flex: none;
+  height: 100%;
+}
+.strip-track img {
+  height: 100%;
+  width: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+@keyframes strip-run {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.strip-title {
+  text-align: center;
+  text-wrap: balance;
+  font: 900 clamp(52px, min(11vw, 18svh), 210px) / 0.86 var(--font-display);
+  letter-spacing: var(--track);
+  text-shadow: 0 2px 40px rgba(13, 12, 11, 0.45);
+}
+@media (prefers-reduced-motion: reduce) {
+  .strip-track {
+    animation: none;
   }
 }

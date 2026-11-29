@@ -22,8 +22,8 @@
   align-items: center;
   column-gap: clamp(20px, 3vw, 56px);
   height: 100%;
-  max-width: 1500px;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
   padding: 104px var(--pad) 56px;
 }
 .tph-left {

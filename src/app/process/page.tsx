@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Faq } from "@/components/Faq";
+import { HeroVideo } from "@/components/HeroVideo";
 import { Picture } from "@/components/Picture";
 import { QuoteCta } from "@/components/QuoteCta";
 import { Reveal } from "@/components/Reveal";
@@ -10,8 +11,8 @@ import { pageMeta } from "@/lib/meta";
 import { jsonLdScript } from "@/lib/json-ld";
 
 export const metadata = pageMeta({
-  title: "Process, tech pack builder and FAQs: yarn to pack",
-  description: `How private-label production works at Antlertee: build or send your tech pack, approve a sample, bulk production on our own floor, then QC and worldwide shipping. MOQ ${facts.moqLong}.`,
+  title: "How private-label clothing production works",
+  description: `Tech pack, sample, bulk, quality check and worldwide shipping: how a private-label order runs at Antlertee. MOQ ${facts.moq}.`,
   path: "/process/",
 });
 
@@ -19,7 +20,7 @@ export const metadata = pageMeta({
 const TONES = ["ink", "paper", "ink", "ink"] as const;
 
 /*
- * Screens, in colour order: ink hero (tech pack choice) / paper builder panels / yellow "how it works" opener /
+ * Screens, in colour order: ink hero (tech pack choice) / paper builder panels / "how it works" opener over print-floor footage /
  * four step screens (ink, paper, ink, ink) with the stages of bulk production as a yellow strip over paper after step 3 /
  * paper FAQ (long list) / yellow call to action.
  */
@@ -35,8 +36,8 @@ export default function ProcessPage() {
       <TechPackSection />
 
       <section id="how-it-works" className="hiw" aria-labelledby="how-title">
-        <div className="hiw-intro fit band-yellow" data-nav="yellow" data-snap="fit">
-          <p className="br kicker">How it works</p>
+        <div className="hiw-intro fit band-ink statement-film" data-nav="dark" data-snap="fit">
+          <HeroVideo clip="print-floor" lazy />
           <h2 id="how-title" className="h-page hiw-big">
             How it
             <br />
@@ -105,8 +106,7 @@ export default function ProcessPage() {
       <section className="section pg-faq" data-nav="light" aria-labelledby="faq-title">
         <div className="faq-grid">
           <div className="faq-side">
-            <p className="br kicker">FAQs</p>
-            <h2 id="faq-title" className="h-section mt-4">
+            <h2 id="faq-title" className="h-section">
               Good
               <br />
               questions<span className="dot">.</span>

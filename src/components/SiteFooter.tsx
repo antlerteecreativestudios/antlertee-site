@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { brand, contact, nav, whatsappLink } from "@/content/site";
-import { modelCredit } from "@/content/credits";
 import { NewsletterForm } from "./NewsletterForm";
 import { SocialLinks } from "./SocialLinks";
 
@@ -104,7 +103,7 @@ export function SiteFooter() {
         <div className="ft-bottom">
           <span className="ft-tag">{brand.tagline.replace(".", "")}</span>
           <span>
-            © {new Date().getFullYear()} {brand.name}. All rights reserved. {modelCredit.short} <Link href="/credits/">Credits</Link>
+            © {new Date().getFullYear()} {brand.name}. All rights reserved. <Link href="/credits/">Credits</Link>
           </span>
         </div>
       </div>
