@@ -65,8 +65,6 @@ export async function submitLead(req: LeadRequest): Promise<{ id: string; refere
           return u.pathname.startsWith("/api/files/") ? [{ name: o.name, url: `${window.location.origin}${u.pathname}${u.search}` }] : [];
         })
       : [];
-    // Lets the ad pixel count a real enquiry (only when the admin switched the Meta Pixel on).
-    (window as unknown as { fbq?: (...a: unknown[]) => void }).fbq?.("track", "Lead", { content_category: req.kind });
     return { id: d.id, reference: d.reference, files };
   }
   const errors = typeof d.errors === "object" && d.errors !== null ? (d.errors as Record<string, string>) : {};
