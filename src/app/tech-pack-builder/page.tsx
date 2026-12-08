@@ -7,8 +7,8 @@ import { pageMeta } from "@/lib/meta";
 import { jsonLdScript } from "@/lib/json-ld";
 
 export const metadata = pageMeta({
-  title: "Free tech pack builder for clothing brands",
-  description: "Build a clothing tech pack in about three minutes: garment, fit, fabric, GSM, artwork, sizes and labels. Free, no sign-up, printable sheet.",
+  title: "Free tech pack template and builder (PDF)",
+  description: "Free apparel tech pack template: download the blank PDF or build one online in about three minutes. Garment, fit, fabric, GSM, artwork, sizes, labels.",
   path: "/tech-pack-builder/",
 });
 
