@@ -1,6 +1,8 @@
 // Browser helper: POST /api/leads and turn the reply into a success or a plain-language error.
 import type { UploadedRef } from "@/lib/uploads/client";
 
+import { cameFrom } from "./came-from";
+
 export interface LeadRequest {
   kind: "quote" | "techpack";
   name: string;
@@ -36,7 +38,12 @@ export async function submitLead(req: LeadRequest): Promise<{ id: string; refere
     res = await fetch("/api/leads/", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...req, sourcePath: window.location.pathname }),
+      body: JSON.stringify({
+        ...req,
+        // The navigation entry keeps the landing address, campaign tags included, after in-site page changes.
+        fields: { ...req.fields, cameFrom: cameFrom(performance.getEntriesByType("navigation")[0]?.name ?? window.location.href, document.referrer) },
+        sourcePath: window.location.pathname,
+      }),
     });
   } catch {
     throw new LeadSubmitError("Could not reach the server. Check your connection and try again.");

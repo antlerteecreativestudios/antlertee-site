@@ -8,7 +8,7 @@ import { formatBytes, leadReference } from "@/lib/leads/rules";
 import { requireAdminPage } from "@/server/auth/admin";
 import { getLead, listLeadEvents } from "@/server/leads";
 
-const FIELD_LABELS: Record<string, string> = { product: "Product", quantity: "Quantity (pcs)", deadline: "Deadline" };
+const FIELD_LABELS: Record<string, string> = { cameFrom: "Came from", product: "Product", quantity: "Quantity (pcs)", deadline: "Deadline" };
 const VIEWABLE = new Set(["application/pdf", "image/png", "image/jpeg", "image/webp"]);
 
 export default async function LeadPage({ params }: { params: Promise<{ id: string }> }) {
