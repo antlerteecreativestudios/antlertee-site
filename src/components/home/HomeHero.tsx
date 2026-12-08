@@ -8,15 +8,11 @@ export function HomeHero() {
     <section className="pr-hero home-hero" data-nav="dark" data-snap="fit" aria-labelledby="hero-title">
       <div className="pr-hero-in">
         <div className="pr-copy">
-          <p className="eyebrow">
-            {hero.label[0]}, {hero.label[1]}
-          </p>
           <h1 id="hero-title" className="h-page pr-title home-title">
             Yarn to
             <br />
             pack<span className="dot">.</span>
           </h1>
-          <p className="pr-lead">{hero.lede}</p>
           <div className="pr-ctas">
             <Link className="pill solid lg" href="/process/#tech-pack">
               Start your drop

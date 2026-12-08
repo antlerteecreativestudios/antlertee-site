@@ -23,6 +23,7 @@ import {
 import { facts } from "@/content/site";
 import { Check, Choices, FieldError, Help, Optional, Required, type StepProps } from "./fields";
 import {
+  contactFieldError,
   colourwayName,
   colourwayTotal,
   fabricLabel,
@@ -654,6 +655,11 @@ export function LabelsStep({ data, set, errors }: StepProps) {
 
 /* 8. Contact fields (shown on the review step) */
 export function ContactFields({ data, set, errors }: StepProps) {
+  // Once someone leaves the email or number field, its format is checked as they keep typing (not before).
+  const [touched, setTouched] = useState<{ email?: boolean; whatsapp?: boolean }>({});
+  const touch = (key: "email" | "whatsapp") => setTouched((t) => (t[key] ? t : { ...t, [key]: true }));
+  const errorFor = (key: "name" | "brand" | "email" | "whatsapp") =>
+    errors[key] ?? ((key === "email" || key === "whatsapp") && touched[key] ? contactFieldError(key, data[key]) : undefined);
   const input = (key: "name" | "brand" | "email" | "whatsapp", label: string, props: InputHTMLAttributes<HTMLInputElement>, tag?: "opt" | "req", hint?: string) => (
     <div className="field">
       <label htmlFor={`tp-${key}`}>
@@ -665,8 +671,8 @@ export function ContactFields({ data, set, errors }: StepProps) {
         className="input"
         value={data[key]}
         onChange={(e) => set(key, e.target.value)}
-        aria-invalid={errors[key] ? true : undefined}
-        aria-describedby={desc(hint && `tp-${key}-hint`, errors[key] && `tp-${key}-err`)}
+        aria-invalid={errorFor(key) ? true : undefined}
+        aria-describedby={desc(key === "email" || key === "whatsapp" ? "tp-contact-rule" : undefined, hint && `tp-${key}-hint`, errorFor(key) && `tp-${key}-err`)}
         {...props}
       />
       {hint && (
@@ -674,24 +680,28 @@ export function ContactFields({ data, set, errors }: StepProps) {
           {hint}
         </p>
       )}
-      <FieldError id={`tp-${key}-err`} message={errors[key]} />
+      <FieldError id={`tp-${key}-err`} message={errorFor(key)} />
     </div>
   );
   return (
     <fieldset className="tp-fieldset">
-      <legend className="tp-legend tp-legend-lg">Where should we reply?</legend>
-      <p className="tp-hint">Give us an email, a WhatsApp number, or both. We need at least one way to reach you.</p>
+      <legend className="tp-legend tp-legend-lg">
+        Where should we reply? <Required />
+      </legend>
+      <p className="tp-hint" id="tp-contact-rule">
+        A WhatsApp number <b>or</b> an email is enough. Most brands get their answer fastest on WhatsApp.
+      </p>
       <div className="form-grid">
-        {input("name", "Your name", { type: "text", autoComplete: "name", enterKeyHint: "next" }, "req")}
-        {input("brand", "Brand name", { type: "text", autoComplete: "organization", enterKeyHint: "next" }, "opt")}
-        {input("email", "Email", { type: "email", autoComplete: "email", inputMode: "email", enterKeyHint: "next" })}
         {input(
           "whatsapp",
           "WhatsApp number",
-          { type: "tel", autoComplete: "tel", inputMode: "tel", placeholder: "+44 7700 900123", enterKeyHint: "done" },
+          { type: "tel", autoComplete: "tel", inputMode: "tel", placeholder: "+92 300 1234567", enterKeyHint: "next", onBlur: () => touch("whatsapp") },
           undefined,
-          "Include your country code, like +44.",
+          "With your country code, like +92, +44 or +1.",
         )}
+        {input("email", "Email", { type: "email", autoComplete: "email", inputMode: "email", placeholder: "name@brand.com", enterKeyHint: "next", onBlur: () => touch("email") })}
+        {input("name", "Your name", { type: "text", autoComplete: "name", enterKeyHint: "next" }, "opt")}
+        {input("brand", "Brand name", { type: "text", autoComplete: "organization", enterKeyHint: "done" }, "opt")}
         <div className="field full">
           <label htmlFor="tp-notes">
             Anything else we should know? <Optional />

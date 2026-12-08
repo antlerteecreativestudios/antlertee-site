@@ -259,7 +259,7 @@ export default function TechPackBuilder() {
   const isReview = current.id === "review";
   const noContact = !data.email.trim() && !data.whatsapp.trim();
   // With neither an email nor a number, one line says it once instead of twice.
-  const outputErrors = (attempt !== null && attempt.scope !== "step" ? errorKeys : []).filter((k) => !(k === "whatsapp" && noContact && errors.email));
+  const outputErrors = (attempt !== null && attempt.scope !== "step" ? errorKeys : []).filter((k) => !(k === "email" && noContact && errors.whatsapp));
   const showPreview = current.id !== "artwork" && !isReview;
   const nextStep = steps[step + 1];
 
@@ -349,7 +349,7 @@ export default function TechPackBuilder() {
                               fixError(k);
                             }}
                           >
-                            {k === "email" && noContact ? "Email or WhatsApp" : ERROR_LABEL[k]}: {errors[k]}
+                            {k === "whatsapp" && noContact ? "WhatsApp or email" : ERROR_LABEL[k]}: {errors[k]}
                             {errorStep[k] !== "review" && ` Go to step ${steps.findIndex((s) => s.id === errorStep[k]) + 1}.`}
                           </a>
                         </li>

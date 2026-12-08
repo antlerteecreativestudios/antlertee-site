@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { isLeadStage, leadReference, LEAD_STAGES, STAGE_LABELS, type LeadKind, type LeadStage } from "@/lib/leads/rules";
+import { isLeadStage, leadDisplayName, leadReference, LEAD_STAGES, STAGE_LABELS, type LeadKind, type LeadStage } from "@/lib/leads/rules";
 import { listLeads, stageCounts, type LeadFilter } from "@/server/leads";
 import { Icon } from "./Icon";
 import { KindBadge, one, PageHead, qs, shortDate, StageBadge, type Search } from "./ui";
@@ -109,7 +109,7 @@ export async function LeadsList({ searchParams, kind }: { searchParams: Search; 
                   <tr key={l.id} data-unread={l.status === "new" || undefined}>
                     <td>
                       <Link className="a-rowlink" href={`/admin/leads/${l.id}/`}>
-                        {l.name}
+                        {leadDisplayName(l)}
                         {l.status === "new" && <span className="sr-only"> (unread)</span>}
                       </Link>
                       <div className="a-meta">{[l.brand, leadReference(l.id)].filter(Boolean).join(" · ")}</div>

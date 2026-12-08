@@ -160,6 +160,17 @@ export type LeadValidation = { ok: true; value: LeadInput } | { ok: false; error
 
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export const PHONE_RE = /^\+?\d{8,15}$/;
+
+/** A typed phone number as digits with an optional leading +: spaces, dots, dashes and brackets go; "00" becomes "+". */
+export function normalizePhone(v: string): string {
+  const compact = v.replace(/[\s().-]/g, "");
+  return compact.startsWith("00") ? `+${compact.slice(2)}` : compact;
+}
+
+/** What the admin shows for a lead: the name, or the brand, or the contact (the name is optional). */
+export function leadDisplayName(l: { name: string; brand: string; email: string; whatsapp: string }): string {
+  return l.name.trim() || l.brand.trim() || l.email.trim() || l.whatsapp.trim() || "No name given";
+}
 const MAX_TECHPACK_JSON = 40_000;
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
@@ -195,17 +206,15 @@ export function validateLead(raw: unknown): LeadValidation {
   const name = cleanText(raw.name, 120);
   const email = cleanText(raw.email, 200);
   const whatsapp = cleanText(raw.whatsapp, 40);
-  const phone = whatsapp.replace(/[\s()-]/g, "");
+  const phone = normalizePhone(whatsapp);
   const message = cleanText(raw.message, 5000, true);
 
-  if (name.length < 2) errors.name = "Enter your name.";
   if (!email && !phone) {
     errors.email = "Enter an email or a WhatsApp number so we can reply.";
     errors.whatsapp = "Enter a WhatsApp number or an email so we can reply.";
   }
   if (email && !EMAIL_RE.test(email)) errors.email = "Enter a valid email, like name@brand.com.";
   if (phone && !PHONE_RE.test(phone)) errors.whatsapp = "Enter a valid number with country code, like +44 7700 900123.";
-  if (kind === "quote" && message.length < 10) errors.message = "Tell us a little about the order (at least 10 characters).";
 
   const fields: Record<string, string> = {};
   if (raw.fields !== undefined) {

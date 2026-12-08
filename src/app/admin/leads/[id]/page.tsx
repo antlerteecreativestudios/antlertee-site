@@ -4,7 +4,7 @@ import { LeadControls } from "@/components/admin/LeadControls";
 import { LeadTimeline } from "@/components/admin/LeadTimeline";
 import { LocalTime } from "@/components/admin/LocalTime";
 import { KindBadge, PageHead, StageBadge } from "@/components/admin/ui";
-import { formatBytes, leadReference } from "@/lib/leads/rules";
+import { formatBytes, leadDisplayName, leadReference } from "@/lib/leads/rules";
 import { requireAdminPage } from "@/server/auth/admin";
 import { getLead, listLeadEvents } from "@/server/leads";
 
@@ -24,7 +24,7 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
   return (
     <div className="a-page wide">
       <PageHead
-        title={`${leadReference(lead.id)} · ${lead.name}`}
+        title={`${leadReference(lead.id)} · ${leadDisplayName(lead)}`}
         back={back}
         badges={
           <>
@@ -112,7 +112,7 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
           <section className="a-card" aria-labelledby="h-cust">
             <h2 id="h-cust">Customer</h2>
             <div style={{ display: "grid", gap: 6 }}>
-              <strong>{lead.name}</strong>
+              <strong>{leadDisplayName(lead)}</strong>
               {lead.brand && <span>{lead.brand}</span>}
               {lead.country && <span className="a-sub">{lead.country}</span>}
             </div>

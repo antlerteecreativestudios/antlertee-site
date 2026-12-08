@@ -2,6 +2,8 @@
 
 import { useSearchParams } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
+import { FormStep, ReplyFields } from "@/components/ReplyFields";
+import { validateContact } from "@/components/techpack/logic";
 import { LeadFileDrop, useLeadFiles } from "@/components/uploads/LeadFiles";
 import type { Product } from "@/content/products";
 import { contact, facts, mailtoLink, whatsappLink } from "@/content/site";
@@ -19,13 +21,14 @@ const LABELS: Record<FieldName, string> = {
   brand: "Brand name",
   email: "Email",
   whatsapp: "WhatsApp number",
-  product: "Product interest",
+  product: "What we are making",
   quantity: "Quantity",
   deadline: "Deadline",
-  message: "Message",
+  message: "Tell us about it",
 };
 
-const ORDER: FieldName[] = ["name", "brand", "email", "whatsapp", "product", "quantity", "deadline", "message"];
+// Page order: what to make first, then how to reach you (also the order errors are listed in).
+const ORDER: FieldName[] = ["product", "quantity", "deadline", "message", "whatsapp", "email", "name", "brand"];
 
 function today(): string {
   const d = new Date();
@@ -33,17 +36,9 @@ function today(): string {
   return d.toISOString().slice(0, 10);
 }
 
+/** Needed: what we are making and one way to reply (WhatsApp or email). Everything else is optional. */
 export function validate(v: Values): Errors {
-  const e: Errors = {};
-  if (v.name.trim().length < 2) e.name = "Enter your name.";
-  const email = v.email.trim();
-  const phone = v.whatsapp.replace(/[\s()-]/g, "");
-  if (!email && !phone) {
-    e.email = "Enter an email or a WhatsApp number so we can reply.";
-    e.whatsapp = "Enter a WhatsApp number or an email so we can reply.";
-  }
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) e.email = "Enter a valid email, like name@brand.com.";
-  if (phone && !/^\+?\d{8,15}$/.test(phone)) e.whatsapp = "Enter a valid number with country code, like +44 7700 900123.";
+  const e: Errors = { ...validateContact(v) };
   if (!v.product) e.product = "Choose a product, or “Not sure yet”.";
   if (v.quantity) {
     const q = Number(v.quantity);
@@ -51,7 +46,8 @@ export function validate(v: Values): Errors {
     else if (q > 1_000_000) e.quantity = "Enter a realistic quantity.";
   }
   if (v.deadline && v.deadline < today()) e.deadline = "Choose a date in the future.";
-  if (v.message.trim().length < 10) e.message = "Tell us a little about the order (at least 10 characters).";
+  // One missing contact is one problem, not two.
+  if (e.whatsapp && e.email && !v.email.trim() && !v.whatsapp.trim()) delete e.email;
   return e;
 }
 
@@ -235,7 +231,7 @@ export function QuoteForm({ products }: { products: Product[] }) {
     <form ref={formRef} noValidate onSubmit={onSubmit} onChange={onFieldChange} aria-describedby="form-note" aria-busy={sending || undefined}>
       {errorList.length > 0 && (
         <div className="error-summary" role="alert" tabIndex={-1} ref={summaryRef}>
-          <h2>Please fix {errorList.length === 1 ? "this" : `these ${errorList.length} things`}:</h2>
+          <h2>{errorList.length === 1 ? "One thing before we can send this:" : `${errorList.length} things before we can send this:`}</h2>
           <ul>
             {errorList.map((k) => (
               <li key={k}>
@@ -257,84 +253,67 @@ export function QuoteForm({ products }: { products: Product[] }) {
         </div>
       )}
 
-      <div className="form-grid">
-        <div className="field">
-          <label htmlFor="f-name">{LABELS.name}</label>
-          <input {...fieldProps("name")} type="text" autoComplete="name" required />
-          {err("name")}
-        </div>
-        <div className="field">
-          <label htmlFor="f-brand">
-            {LABELS.brand} <span className="opt">Optional</span>
-          </label>
-          <input {...fieldProps("brand")} type="text" autoComplete="organization" />
-          {err("brand")}
-        </div>
-        <div className="field">
-          <label htmlFor="f-email">{LABELS.email}</label>
-          <input {...fieldProps("email")} type="email" autoComplete="email" inputMode="email" />
-          <p className="hint" id="f-email-hint">
-            Email or WhatsApp: at least one, so we can reply.
-          </p>
-          {err("email")}
-        </div>
-        <div className="field">
-          <label htmlFor="f-whatsapp">{LABELS.whatsapp}</label>
-          <input {...fieldProps("whatsapp")} type="tel" autoComplete="tel" inputMode="tel" placeholder="+44 7700 900123" />
-          {err("whatsapp")}
-        </div>
-        <div className="field">
-          <label htmlFor="f-product">{LABELS.product}</label>
-          <select {...fieldProps("product")} defaultValue={preset?.slug ?? ""} required>
-            <option value="" disabled>
-              Choose a product
-            </option>
-            {products.map((p) => (
-              <option key={p.slug} value={p.slug}>
-                {p.name} ({p.sub})
+      <FormStep n={1} title="What do you want made?">
+        <div className="form-grid">
+          <div className="field">
+            <label htmlFor="f-product">
+              {LABELS.product} <span className="need">Needed</span>
+            </label>
+            <select {...fieldProps("product")} defaultValue={preset?.slug ?? ""} required>
+              <option value="" disabled>
+                Choose a product
               </option>
-            ))}
-            <option value="other">Not sure yet / something else</option>
-          </select>
-          {err("product")}
+              {products.map((p) => (
+                <option key={p.slug} value={p.slug}>
+                  {p.name} ({p.sub})
+                </option>
+              ))}
+              <option value="other">Not sure yet / something else</option>
+            </select>
+            {err("product")}
+          </div>
+          <div className="field">
+            <label htmlFor="f-quantity">
+              {LABELS.quantity} <span className="opt">Optional, in pieces</span>
+            </label>
+            <input {...fieldProps("quantity")} type="number" min={1} step={1} inputMode="numeric" placeholder="e.g. 100" />
+            <p className="hint" id="f-quantity-hint">
+              A guess is fine. Standard MOQ is {facts.moqLong}.
+            </p>
+            {err("quantity")}
+          </div>
+          <div className="field">
+            <label htmlFor="f-deadline">
+              {LABELS.deadline} <span className="opt">Optional</span>
+            </label>
+            <input {...fieldProps("deadline")} type="date" min={today()} />
+            {err("deadline")}
+          </div>
+          <div className="field full">
+            <label htmlFor="f-message">
+              Tell us about it <span className="opt">Optional</span>
+            </label>
+            <textarea
+              {...fieldProps("message")}
+              rows={5}
+              placeholder="Colours, GSM, fit, print or embroidery, labels…"
+              defaultValue={preset ? `I'm interested in the ${preset.name} (${preset.sub}). ` : ""}
+            />
+            <p className="hint" id="f-message-hint">
+              Not sure about the details? Leave it short, we will ask.
+            </p>
+            {err("message")}
+          </div>
+          <div className="field full">
+            <LeadFileDrop idPrefix="f-files" label="Tech pack, mockups or references" files={files} disabled={sending} />
+          </div>
         </div>
-        <div className="field">
-          <label htmlFor="f-quantity">
-            {LABELS.quantity} <span className="opt">Optional, in pieces</span>
-          </label>
-          <input {...fieldProps("quantity")} type="number" min={1} step={1} inputMode="numeric" />
-          <p className="hint" id="f-quantity-hint">
-            Standard MOQ is {facts.moqLong}.
-          </p>
-          {err("quantity")}
-        </div>
-        <div className="field">
-          <label htmlFor="f-deadline">
-            {LABELS.deadline} <span className="opt">Optional</span>
-          </label>
-          <input {...fieldProps("deadline")} type="date" min={today()} />
-          {err("deadline")}
-        </div>
-        <div className="field full">
-          <label htmlFor="f-message">{LABELS.message}</label>
-          <textarea
-            {...fieldProps("message")}
-            rows={6}
-            required
-            defaultValue={preset ? `I'm interested in the ${preset.name} (${preset.sub}). ` : ""}
-          />
-          <p className="hint" id="f-message-hint">
-            Colours, GSM, fit, print or embroidery, labels. Have a tech pack or mockup? Add it below.
-          </p>
-          {err("message")}
-        </div>
-        <div className="field full">
-          <LeadFileDrop idPrefix="f-files" label="Tech pack, mockups or references" files={files} disabled={sending} />
-        </div>
-        <div className="hp-field" aria-hidden="true">
-          <label htmlFor="f-website">Website</label>
-          <input id="f-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
-        </div>
+      </FormStep>
+
+      <ReplyFields idPrefix="f" n={2} errors={errors} />
+      <div className="hp-field" aria-hidden="true">
+        <label htmlFor="f-website">Website</label>
+        <input id="f-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
       <div className="mt-8 flex flex-wrap items-center gap-3">

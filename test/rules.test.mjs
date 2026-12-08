@@ -3,6 +3,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  leadDisplayName,
+  normalizePhone,
   MAX_FILE_BYTES,
   MAX_FILES,
   MAX_TOTAL_BYTES,
@@ -122,16 +124,27 @@ describe("validateLead", () => {
     assert.equal(r.value.message, "Line 1\nLine 2");
     assert.deepEqual(r.value.files, []);
   });
-  it("requires a name and one way to reply, and checks formats", () => {
-    assert.deepEqual(Object.keys(validateLead({ ...base, name: "A" }).errors), ["name"]);
+  it("needs only one way to reply (the name is optional), and checks formats", () => {
+    assert.equal(validateLead({ ...base, name: "" }).ok, true, "no name is fine");
+    assert.equal(validateLead({ ...base, name: "A" }).ok, true);
     const noContact = validateLead({ ...base, email: "", whatsapp: "" });
     assert.ok(noContact.errors.email && noContact.errors.whatsapp);
     assert.ok(validateLead({ ...base, email: "not-an-email" }).errors.email);
     assert.ok(validateLead({ ...base, email: "", whatsapp: "12ab" }).errors.whatsapp);
     assert.equal(validateLead({ ...base, email: "", whatsapp: "+44 7700 900123" }).ok, true);
+    assert.equal(validateLead({ ...base, email: "", whatsapp: "0092 300.123.4567" }).ok, true, "00 prefix and dots");
   });
-  it("quotes need a message of at least 10 characters", () => {
-    assert.ok(validateLead({ ...base, kind: "quote", message: "short" }).errors.message);
+  it("normalizePhone and leadDisplayName", () => {
+    assert.equal(normalizePhone("0092 (300) 123-4567"), "+923001234567");
+    assert.equal(normalizePhone("+44 7700 900123"), "+447700900123");
+    const l = { name: "", brand: "", email: "", whatsapp: "+92 300" };
+    assert.equal(leadDisplayName({ ...l, name: " Ayesha " }), "Ayesha");
+    assert.equal(leadDisplayName({ ...l, brand: "Valour" }), "Valour");
+    assert.equal(leadDisplayName(l), "+92 300");
+    assert.equal(leadDisplayName({ ...l, whatsapp: "" }), "No name given");
+  });
+  it("a quote message is optional", () => {
+    assert.equal(validateLead({ ...base, kind: "quote", message: "" }).ok, true);
     assert.equal(validateLead({ ...base, kind: "quote", message: "500 hoodies in black" }).ok, true);
   });
   it("rejects unknown kinds, non-objects and over-long fields", () => {

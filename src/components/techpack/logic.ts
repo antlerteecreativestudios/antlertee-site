@@ -295,18 +295,38 @@ export function todayIso(): string {
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_RE = /^\+?\d{8,15}$/;
 
-/** Name plus at least one valid way to reply: the same rules as the contact page's quote form. */
-export function validateContact(v: { name: string; email: string; whatsapp: string }): Errors {
+/** Digits with an optional leading +: spaces, dots, dashes and brackets go; "00" becomes "+" (same as the server). */
+export function normalizePhone(v: string): string {
+  const compact = v.replace(/[\s().-]/g, "");
+  return compact.startsWith("00") ? `+${compact.slice(2)}` : compact;
+}
+
+export const CONTACT_MISSING = "Add a WhatsApp number or an email, so we can reply to you.";
+
+/** One contact field on its own (used while typing / on leaving the field). Empty is fine here; the pair rule is below. */
+export function contactFieldError(field: "email" | "whatsapp", value: string): string | undefined {
+  const v = value.trim();
+  if (!v) return undefined;
+  if (field === "email" && !EMAIL_RE.test(v)) return "Check the email, it should look like name@brand.com.";
+  if (field === "whatsapp" && !PHONE_RE.test(normalizePhone(v))) return "Check the number. Start with your country code, like +92 300 1234567 or +44 7700 900123.";
+  return undefined;
+}
+
+/**
+ * The one thing we cannot reply without: a WhatsApp number or an email (either is enough, both is fine).
+ * The name is optional. Same rules as the server (src/lib/leads/rules.ts).
+ */
+export function validateContact(v: { email: string; whatsapp: string }): Errors {
   const e: Errors = {};
-  if (v.name.trim().length < 2) e.name = "Add your name so we know who to reply to.";
-  const email = v.email.trim();
-  const phone = v.whatsapp.replace(/[\s()-]/g, "");
-  if (!email && !phone) {
-    e.email = "Enter an email or a WhatsApp number so we can reply.";
-    e.whatsapp = "Enter a WhatsApp number or an email so we can reply.";
+  if (!v.email.trim() && !v.whatsapp.trim()) {
+    e.whatsapp = CONTACT_MISSING;
+    e.email = CONTACT_MISSING;
+    return e;
   }
-  if (email && !EMAIL_RE.test(email)) e.email = "Enter a valid email, like name@brand.com.";
-  if (phone && !PHONE_RE.test(phone)) e.whatsapp = "Enter a valid number with country code, like +44 7700 900123.";
+  const email = contactFieldError("email", v.email);
+  const phone = contactFieldError("whatsapp", v.whatsapp);
+  if (email) e.email = email;
+  if (phone) e.whatsapp = phone;
   return e;
 }
 

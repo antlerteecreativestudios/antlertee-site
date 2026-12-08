@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import { FormStep, ReplyFields } from "@/components/ReplyFields";
 import { LeadFileDrop, useLeadFiles } from "@/components/uploads/LeadFiles";
 import { contact, facts, mailtoLink, whatsappLink } from "@/content/site";
 import { garmentTypes, techPackChecklist } from "@/content/techpack";
@@ -15,7 +16,8 @@ type Field = "name" | "brand" | "email" | "whatsapp" | "product" | "quantity" | 
 type Values = Record<Field, string>;
 type FieldErrors = Partial<Record<Field, string>>;
 
-const ORDER: Field[] = ["name", "brand", "email", "whatsapp", "product", "quantity", "deadline", "notes"];
+// Page order: the files and what they are for first, then how to reach you (also the order errors are listed in).
+const ORDER: Field[] = ["product", "quantity", "deadline", "notes", "whatsapp", "email", "name", "brand"];
 const LABELS: Record<Field, string> = {
   name: "Your name",
   brand: "Brand name",
@@ -29,7 +31,9 @@ const LABELS: Record<Field, string> = {
 
 function validate(v: Values): FieldErrors {
   const contactErrors: Errors = validateContact(v);
-  const e: FieldErrors = { name: contactErrors.name, email: contactErrors.email, whatsapp: contactErrors.whatsapp };
+  const e: FieldErrors = { whatsapp: contactErrors.whatsapp, email: contactErrors.email };
+  // One missing contact is one problem, not two.
+  if (!v.email.trim() && !v.whatsapp.trim()) delete e.email;
   if (!v.product) e.product = "Choose the product, or “Something else”.";
   if (v.quantity) {
     const q = Number(v.quantity);
@@ -245,10 +249,10 @@ export function SendTechPack({ onBuild }: { onBuild: () => void }) {
         <div className="ts-how" id="ts-how">
           <p className="br">How it works</p>
           <ol>
-            <li>Fill in the short form below.</li>
             <li>
-              <strong>Add your tech pack files</strong> (PDF, AI, PNG, Excel and more).
+              <strong>Add your tech pack files</strong> (PDF, AI, PNG, Excel and more) and pick the product.
             </li>
+            <li>Tell us where to reply: a WhatsApp number or an email.</li>
             <li>Press Send it on WhatsApp. A chat opens with your message already written, you just press send.</li>
           </ol>
           <p>Your files are saved with the Antlertee team only. Prefer email? Use the button at the bottom.</p>
@@ -256,7 +260,7 @@ export function SendTechPack({ onBuild }: { onBuild: () => void }) {
 
         {errorList.length > 0 && (
           <div className="error-summary" role="alert" tabIndex={-1} ref={summaryRef}>
-            <h4>Please fix {errorList.length === 1 ? "this" : `these ${errorList.length} things`}:</h4>
+            <h4>{errorList.length === 1 ? "One thing before we can send this:" : `${errorList.length} things before we can send this:`}</h4>
             <ul>
               {errorList.map((k) => (
                 <li key={k}>
@@ -278,75 +282,57 @@ export function SendTechPack({ onBuild }: { onBuild: () => void }) {
           </div>
         )}
 
-        <div className="form-grid">
-          <div className="field">
-            <label htmlFor="ts-name">{LABELS.name}</label>
-            <input {...fp("name")} type="text" autoComplete="name" />
-            {err("name")}
-          </div>
-          <div className="field">
-            <label htmlFor="ts-brand">
-              {LABELS.brand} <span className="opt">Optional</span>
-            </label>
-            <input {...fp("brand")} type="text" autoComplete="organization" />
-          </div>
-          <div className="field">
-            <label htmlFor="ts-email">{LABELS.email}</label>
-            <input {...fp("email", true)} type="email" autoComplete="email" inputMode="email" />
-            <p className="hint" id="ts-email-hint">
-              Email or WhatsApp: at least one, so we can reply.
-            </p>
-            {err("email")}
-          </div>
-          <div className="field">
-            <label htmlFor="ts-whatsapp">{LABELS.whatsapp}</label>
-            <input {...fp("whatsapp")} type="tel" autoComplete="tel" inputMode="tel" placeholder="+44 7700 900123" />
-            {err("whatsapp")}
-          </div>
-          <div className="field">
-            <label htmlFor="ts-product">{LABELS.product}</label>
-            <select {...fp("product")} defaultValue="">
-              <option value="" disabled>
-                Choose a product
-              </option>
-              {garmentTypes.map((g) => (
-                <option key={g.id} value={g.id}>
-                  {g.label}
+        <FormStep n={1} title="Your tech pack">
+          <div className="form-grid">
+            <div className="field full">
+              <LeadFileDrop idPrefix="ts-files" label="Your tech pack files" files={files} disabled={sending} />
+            </div>
+            <div className="field">
+              <label htmlFor="ts-product">
+                {LABELS.product} <span className="need">Needed</span>
+              </label>
+              <select {...fp("product")} defaultValue="">
+                <option value="" disabled>
+                  Choose a product
                 </option>
-              ))}
-            </select>
-            {err("product")}
+                {garmentTypes.map((g) => (
+                  <option key={g.id} value={g.id}>
+                    {g.label}
+                  </option>
+                ))}
+              </select>
+              {err("product")}
+            </div>
+            <div className="field">
+              <label htmlFor="ts-quantity">
+                {LABELS.quantity} <span className="opt">Optional, in pieces</span>
+              </label>
+              <input {...fp("quantity", true)} type="number" min={1} step={1} inputMode="numeric" placeholder="e.g. 100" />
+              <p className="hint" id="ts-quantity-hint">
+                A guess is fine. Standard MOQ is {facts.moqLong}.
+              </p>
+              {err("quantity")}
+            </div>
+            <div className="field">
+              <label htmlFor="ts-deadline">
+                {LABELS.deadline} <span className="opt">Optional</span>
+              </label>
+              <input {...fp("deadline")} type="date" min={todayIso()} />
+              {err("deadline")}
+            </div>
+            <div className="field full">
+              <label htmlFor="ts-notes">
+                {LABELS.notes} <span className="opt">Optional</span>
+              </label>
+              <textarea {...fp("notes")} className="input tp-textarea" rows={4} placeholder="Colours, sampling first, anything we should know" />
+            </div>
           </div>
-          <div className="field">
-            <label htmlFor="ts-quantity">
-              {LABELS.quantity} <span className="opt">Optional, in pieces</span>
-            </label>
-            <input {...fp("quantity", true)} type="number" min={1} step={1} inputMode="numeric" />
-            <p className="hint" id="ts-quantity-hint">
-              Standard MOQ is {facts.moqLong}.
-            </p>
-            {err("quantity")}
-          </div>
-          <div className="field">
-            <label htmlFor="ts-deadline">
-              {LABELS.deadline} <span className="opt">Optional</span>
-            </label>
-            <input {...fp("deadline")} type="date" min={todayIso()} />
-            {err("deadline")}
-          </div>
-          <div className="field full">
-            <label htmlFor="ts-notes">
-              {LABELS.notes} <span className="opt">Optional</span>
-            </label>
-            <textarea {...fp("notes")} className="input tp-textarea" rows={4} placeholder="Colours, sampling first, anything we should know" />
-          </div>
-          <div className="field full">
-            <LeadFileDrop idPrefix="ts-files" label="Your tech pack files" files={files} disabled={sending} />
-          </div>
-          <div className="hp-field" aria-hidden="true">
-            <label htmlFor="ts-website">Website</label>
-            <input id="ts-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
-          </div>
+        </FormStep>
+
+        <ReplyFields idPrefix="ts" n={2} errors={errors} />
+        <div className="hp-field" aria-hidden="true">
+          <label htmlFor="ts-website">Website</label>
+          <input id="ts-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
         </div>
 
         <div className="tp-out">

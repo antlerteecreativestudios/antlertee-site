@@ -234,7 +234,6 @@ export function Orbit() {
       >
         <div className="band band-yellow band-head orbit-head" data-nav="yellow">
           <div className="orbit-head-text">
-            <p className="kicker">Collections</p>
             <h2 id="orbit-title" className="orbit-h">
               Fresh off the floor<span className="orbit-dot">.</span>
             </h2>

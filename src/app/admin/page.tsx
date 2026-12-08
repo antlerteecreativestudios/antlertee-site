@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Icon } from "@/components/admin/Icon";
 import { KindBadge, PageHead, shortDate, StageBadge } from "@/components/admin/ui";
-import { leadReference } from "@/lib/leads/rules";
+import { leadDisplayName, leadReference } from "@/lib/leads/rules";
 import { requireAdminPage } from "@/server/auth/admin";
 import { productCounts, listAdminPosts } from "@/server/catalog";
 import { leadsPerDay, listLeads, pipelineCounts } from "@/server/leads";
@@ -100,7 +100,7 @@ export default async function AdminHome() {
                       <tr key={l.id} data-unread={l.status === "new" || undefined}>
                         <td>
                           <Link className="a-rowlink" href={`/admin/leads/${l.id}/`}>
-                            {l.name}
+                            {leadDisplayName(l)}
                           </Link>
                           <div className="a-meta">{[l.brand, leadReference(l.id)].filter(Boolean).join(" · ")}</div>
                         </td>
