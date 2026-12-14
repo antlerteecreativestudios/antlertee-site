@@ -374,11 +374,43 @@
 .home-hero .pr-title {
   margin-top: 0;
 }
+/* One clear action: a solid button with a quiet text link beside it, then the facts as fine print. */
 .home-hero .pr-ctas {
-  margin-top: clamp(28px, 5svh, 56px);
+  align-items: center;
+  gap: 12px 32px;
+  margin-top: clamp(40px, 7svh, 72px);
 }
-.home-hero .hero-chips {
-  margin-top: 20px;
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font: 600 14px/1 var(--font-body);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--paper);
+  text-decoration: underline;
+  text-decoration-color: var(--line-inv);
+  text-underline-offset: 8px;
+  text-decoration-thickness: 1.5px;
+  transition: text-decoration-color 0.2s;
+}
+.home-link span {
+  transition: transform 0.2s;
+}
+.home-link:hover {
+  text-decoration-color: var(--yellow);
+}
+.home-link:hover span {
+  transform: translateX(4px);
+}
+.home-facts {
+  margin-top: 24px;
+  font: 500 13px/1.4 var(--font-body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: pre;
+  color: var(--mute-inv);
 }
 .home-title {
   font-size: clamp(56px, 8.6vw, 156px);
@@ -394,9 +426,9 @@
   text-transform: uppercase;
   color: var(--yellow);
 }
+/* The meter under the garment names the step, so the home hero drops the six-step list for room to breathe. */
 .home-hero .pr-phases {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  max-width: 640px;
+  display: none;
 }
 .home-label {
   margin-top: 22px;
@@ -441,15 +473,21 @@
   .home-hero .pr-ctas {
     margin-top: 16px;
   }
-  /* The meter names the current phase; the list would push the garment off the first screen. */
-  .home-hero .pr-phases {
-    display: none;
+  .home-facts {
+    margin-top: 12px;
+    font-size: 11.5px;
   }
   /* Size the stage to the height left on the first screen. */
   .home-hero .pr-fig {
     /* 480px: header, headline, the line under it, buttons and the meter under the garment. */
     width: min(100%, calc((100svh - 480px) * 1.04));
     min-width: 240px;
+  }
+}
+@media (min-width: 600px) and (max-width: 859.98px) {
+  /* Tablets in portrait: the headline is much taller than on phones, so leave it more room. */
+  .home-hero .pr-fig {
+    width: min(100%, calc((100svh - 560px) * 1.04));
   }
 }
 @media (max-width: 859.98px) and (max-height: 720px) {
@@ -472,16 +510,10 @@
     font-size: clamp(48px, min(8.6vw, 14vh), 156px);
   }
   .home-hero .pr-ctas {
-    margin-top: 20px;
-  }
-  .home-hero .hero-chips {
-    display: none;
-  }
-  .home-hero .pr-phases {
-    gap: 12px 20px;
+    margin-top: 32px;
   }
   .home-hero .pr-fig {
-    width: min(100%, calc((100svh - 150px) * 1.04));
+    width: min(100%, calc((100svh - 185px) * 1.04));
     justify-self: center;
   }
 }
@@ -566,15 +598,26 @@
   }
 }
 
-/* Desktop: headline, buttons and phases sit together, centred against the garment. */
+/* Desktop: the copy block sits centred against the garment, with the garment kept a touch smaller for air. */
 @media (min-width: 860px) {
   .home-hero .pr-hero-in {
-    grid-template-rows: auto auto;
+    grid-template-areas: "copy stage";
+    grid-template-rows: auto;
+    column-gap: 6vw;
+  }
+  .home-hero .pr-hero-in > noscript {
+    display: none;
   }
   .home-hero .pr-copy {
-    align-self: end;
+    align-self: center;
   }
-  .home-hero .pr-phases {
-    align-self: start;
+  .home-hero .pr-fig {
+    max-width: 580px;
+  }
+}
+@media (max-width: 480px) {
+  /* Phones keep one call to action so the garment stays on the first screen. */
+  .home-link {
+    display: none;
   }
 }

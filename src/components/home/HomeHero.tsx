@@ -21,15 +21,11 @@ export function HomeHero() {
             <Link className="pill solid lg" href="/contact/#quote">
               Get my price
             </Link>
-            <Link className="pill on-dark lg" href="/products/">
-              Peek inside the rack
+            <Link className="home-link" href="/products/">
+              Peek inside the rack <span aria-hidden="true">→</span>
             </Link>
           </div>
-          <ul className="hero-chips" aria-label="Key facts">
-            {hero.tags.map((t) => (
-              <li key={t}>{t}</li>
-            ))}
-          </ul>
+          <p className="home-facts">{hero.tags.join("  ·  ")}</p>
         </div>
         <YarnToPack />
       </div>
