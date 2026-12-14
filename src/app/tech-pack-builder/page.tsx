@@ -38,7 +38,15 @@ const faqs = [
     a: "About three minutes. Every step can be skipped if you are unsure, and we fill the gaps with suggestions when we reply.",
   },
   {
-    q: "Do I need a designer or technical drawings?",
+    q: "Can I download a blank tech pack template?",
+    a: "Yes. The blank PDF template has the same sections as the builder: garment, fit, fabric and GSM, colours, artwork placements, sizes and labels. Print it and fill it in by hand, or type into the builder and print the finished sheet.",
+  },
+  {
+    q: "Does it work for hoodies, t-shirts and jackets?",
+    a: "Yes. Pick a tee, hoodie, sweatshirt, jacket, trousers, shorts or jersey, or describe your own garment.",
+  },
+  {
+    q: "Do I need a tech pack designer or technical drawings?",
     a: "No. A mockup and PNG files of your design placements are enough to start. If you already have a professional tech pack, you can send it to us instead.",
   },
   {

@@ -107,7 +107,14 @@ export default async function PostPage({ params }: Params) {
           <figure className="post-cover">
             <Picture id={post.image} sizes="(max-width: 860px) 92vw, 900px" priority />
           </figure>
-          <div className="post-body prose-lg">{post.body.map(renderBlock)}</div>
+          <div className="post-body prose-lg">
+            {post.body.map(renderBlock)}
+            {/* Every guide points to the free tech pack template, our page closest to page one in search. */}
+            <p className="post-note">
+              Free tech pack template: <Link href="/tech-pack-builder/">build your tech pack online or download the PDF</Link>. No
+              sign-up.
+            </p>
+          </div>
         </div>
       </article>
 

@@ -370,6 +370,23 @@
       "aspect": "3:4",
       "focusY": 0.5,
       "alt": "Grey and black puffer jacket worn against a floral wall"
-    }
+    },
+    {"id": "blog-pricing", "src": "RESEARCH/drive-photos/IMG_1832 (1).JPG", "aspect": "3:2", "focusY": 0.5, "widths": [720,1200,1600], "alt": "Back of an Antlertee tee worn in a studio"},
+    {"id": "blog-production-run", "src": "RESEARCH/drive-photos/1dc4a756-59f4-42be-8509-f969493caf04.jpg", "aspect": "3:2", "focusY": 0.35, "widths": [720,1200,1600], "alt": "Two finished Warriors basketball jerseys from the same bulk run"},
+    {"id": "blog-fits", "src": "RESEARCH/drive-photos/a35b0204-a9d9-4e40-8365-88e01a525f28.jpg", "aspect": "3:2", "focusY": 0.45, "widths": [720,1200,1600], "alt": "Oversized boxy tee worn, showing the dropped shoulder"},
+    {"id": "blog-fabric", "src": "RESEARCH/drive-photos/1c302e08-f346-495a-8a1d-ec4a33365656.jpg", "aspect": "3:2", "focusY": 0.35, "widths": [720,1200,1600], "alt": "Camo print fleece hoodie on a hanger"},
+    {"id": "blog-print-methods", "src": "RESEARCH/drive-photos/fae5f5ca-cf5c-4e85-847b-67aece565fae.jpg", "aspect": "3:2", "focusY": 0.5, "widths": [720,1200,1600], "alt": "Close-up of a gradient print on a black tee"},
+    {"id": "blog-embroidery", "src": "RESEARCH/drive-photos/3faf2268-6c13-4800-8333-74abd31fb54d.jpg", "aspect": "3:2", "focusY": 0.5, "widths": [720,1200,1600], "alt": "Close-up of raised embroidery on a white garment"},
+    {"id": "blog-artwork", "src": "RESEARCH/drive-photos/4127f3a0-26c9-44a6-870e-a47b82e8f597.jpg", "aspect": "3:2", "focusY": 0.4, "widths": [720,1200,1600], "alt": "Colour-block hoodie with chest artwork"},
+    {"id": "blog-find-manufacturer", "src": "RESEARCH/drive-photos/63E2E4D8-7223-4A85-92A7-5DC8DDFC6550 (1).jpg", "aspect": "3:2", "focusY": 0.35, "widths": [720,1200,1600], "alt": "Reflective panel jacket made to order"},
+    {"id": "blog-puff-embroidery-screen", "src": "RESEARCH/drive-photos/7616c9d8-f42b-4d70-bc22-334cd3eec962.jpg", "aspect": "3:2", "focusY": 0.3, "widths": [720,1200,1600], "alt": "Hoodie sleeve and chest decoration from the side"},
+    {"id": "blog-start-brand", "src": "RESEARCH/drive-photos/IMG_1574 (1).JPG", "aspect": "3:2", "focusY": 0.55, "widths": [720,1200,1600], "alt": "Back print of a DREAM hoodie made for a new brand"},
+    {"id": "blog-reflective", "src": "RESEARCH/drive-photos/81D846FC-A2B3-4490-A75B-B1335C51273C (1).jpg", "aspect": "3:2", "focusY": 0.35, "widths": [720,1200,1600], "alt": "Rainbow reflective puffer jacket worn at night"},
+    {"id": "blog-tech-pack-template", "src": "RESEARCH/drive-photos/IMG_5557.PNG", "aspect": "3:2", "focusY": 0.4, "widths": [720,1200,1600], "alt": "Flat drawing of a hoodie for a tech pack"},
+    {"id": "blog-moq", "src": "RESEARCH/drive-photos/14f0df64-e191-4d83-9b24-3afc1f555bae.jpg", "aspect": "3:2", "focusY": 0.3, "widths": [720,1200,1600], "alt": "Custom Horizon basketball jersey for a team order"},
+    {"id": "blog-tech-pack", "src": "RESEARCH/drive-photos/357dec2d-9205-498b-ba9d-ece1b586a2d4.jpg", "aspect": "3:2", "focusY": 0.4, "widths": [720,1200,1600], "alt": "Small embroidered chest logo placed on a white tee"},
+    {"id": "blog-gsm", "src": "RESEARCH/drive-photos/IMG_9018.JPG", "aspect": "3:2", "focusY": 0.62, "widths": [720,1200,1600], "alt": "Heavyweight washed sweatshirt worn front on"},
+    {"id": "blog-washes", "src": "RESEARCH/drive-photos/IMG_9128.JPG", "aspect": "3:2", "focusY": 0.4, "widths": [720,1200,1600], "alt": "Acid-wash sweatshirt with a distressed print, laid flat"},
+    {"id": "blog-sample-to-bulk", "src": "RESEARCH/drive-photos/0f49796c-fd4e-40c9-9af6-de1eb90c725a.jpg", "aspect": "3:2", "focusY": 0.5, "widths": [720,1200,1600], "alt": "A stack of finished hoodies after bulk production"}
   ]
 }

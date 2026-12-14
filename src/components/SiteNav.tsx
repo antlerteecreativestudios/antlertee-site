@@ -93,7 +93,7 @@ export function SiteNav() {
           </ul>
         </nav>
         <div className="nav-right">
-          <Link className="pill solid" href="/contact/">
+          <Link className="pill solid" href="/contact/#quote">
             Get my price
           </Link>
           <button

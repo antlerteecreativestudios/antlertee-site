@@ -13,8 +13,8 @@ import { pageMeta } from "@/lib/meta";
 import { jsonLdScript } from "@/lib/json-ld";
 
 export const metadata = pageMeta({
-  title: "Private-label streetwear manufacturer, Pakistan | Antlertee",
-  description: `Custom hoodies, tees and jackets for clothing brands, made in Karachi. Print, embroidery and washes in-house. MOQ ${facts.moq}, shipped worldwide.`,
+  title: "Custom clothing manufacturer in Pakistan | Antlertee",
+  description: `Custom hoodies, tees, jackets, denim and jerseys for clothing brands, merch, teams and events, made in Karachi. Print, embroidery and washes in-house. MOQ ${facts.moq}, shipped worldwide.`,
   path: "/",
   absoluteTitle: true,
 });

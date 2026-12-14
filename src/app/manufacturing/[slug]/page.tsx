@@ -55,7 +55,7 @@ export default async function ServicePage({ params }: Params) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(jsonLd) }} />
       <PageHero id="service-title" title={service.title} clip={service.clip} image={service.image}>
         <p>
-          <Link className="pill lg" href="/contact/">
+          <Link className="pill lg" href="/contact/#quote">
             Get my price
           </Link>
         </p>

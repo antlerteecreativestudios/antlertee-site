@@ -14,7 +14,7 @@ export function QuoteCta({ title = "Got a design?\nWe'll build it" }: { title?: 
         ))}
       </h2>
       <div className="row">
-        <Link className="pill inked lg" href="/contact/">
+        <Link className="pill inked lg" href="/contact/#quote">
           Get my price
         </Link>
         <a className="pill lg" href={whatsappLink()} target="_blank" rel="noopener noreferrer">

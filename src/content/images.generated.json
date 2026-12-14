@@ -1,4 +1,44 @@
 {
+  "print-puff": {
+    "width": 720,
+    "height": 960,
+    "widths": [
+      360,
+      720
+    ]
+  },
+  "print-koi-machine": {
+    "width": 720,
+    "height": 960,
+    "widths": [
+      360,
+      720
+    ]
+  },
+  "print-koi-jacket": {
+    "width": 720,
+    "height": 960,
+    "widths": [
+      360,
+      720
+    ]
+  },
+  "print-screen": {
+    "width": 720,
+    "height": 960,
+    "widths": [
+      360,
+      720
+    ]
+  },
+  "print-dtf": {
+    "width": 720,
+    "height": 960,
+    "widths": [
+      360,
+      720
+    ]
+  },
   "puffer-heat-worn": {
     "width": 720,
     "height": 960,
@@ -176,6 +216,14 @@
     ]
   },
   "sweat-mineral": {
+    "width": 720,
+    "height": 960,
+    "widths": [
+      360,
+      720
+    ]
+  },
+  "denim-joggers": {
     "width": 720,
     "height": 960,
     "widths": [
@@ -405,52 +453,150 @@
       720
     ]
   },
-  "denim-joggers": {
-    "width": 720,
-    "height": 960,
+  "blog-pricing": {
+    "width": 1600,
+    "height": 1067,
     "widths": [
-      360,
-      720
+      720,
+      1200,
+      1600
     ]
   },
-  "print-koi-machine": {
-    "width": 720,
-    "height": 960,
+  "blog-production-run": {
+    "width": 1600,
+    "height": 1067,
     "widths": [
-      360,
-      720
+      720,
+      1200,
+      1600
     ]
   },
-  "print-koi-jacket": {
-    "width": 720,
-    "height": 960,
+  "blog-fits": {
+    "width": 1600,
+    "height": 1067,
     "widths": [
-      360,
-      720
+      720,
+      1200,
+      1600
     ]
   },
-  "print-screen": {
-    "width": 720,
-    "height": 960,
+  "blog-fabric": {
+    "width": 1600,
+    "height": 1067,
     "widths": [
-      360,
-      720
+      720,
+      1200,
+      1600
     ]
   },
-  "print-dtf": {
-    "width": 720,
-    "height": 960,
+  "blog-print-methods": {
+    "width": 1200,
+    "height": 800,
     "widths": [
-      360,
-      720
+      720,
+      1200
     ]
   },
-  "print-puff": {
-    "width": 720,
+  "blog-embroidery": {
+    "width": 1200,
+    "height": 800,
+    "widths": [
+      720,
+      1200
+    ]
+  },
+  "blog-artwork": {
+    "width": 1200,
+    "height": 800,
+    "widths": [
+      720,
+      1200
+    ]
+  },
+  "blog-find-manufacturer": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      720,
+      1200,
+      1600
+    ]
+  },
+  "blog-puff-embroidery-screen": {
+    "width": 1200,
+    "height": 800,
+    "widths": [
+      720,
+      1200
+    ]
+  },
+  "blog-start-brand": {
+    "width": 1242,
+    "height": 828,
+    "widths": [
+      720,
+      1200,
+      1242
+    ]
+  },
+  "blog-reflective": {
+    "width": 1440,
     "height": 960,
     "widths": [
-      360,
-      720
+      720,
+      1200,
+      1440
+    ]
+  },
+  "blog-tech-pack-template": {
+    "width": 1080,
+    "height": 720,
+    "widths": [
+      720,
+      1080
+    ]
+  },
+  "blog-moq": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      720,
+      1200,
+      1600
+    ]
+  },
+  "blog-tech-pack": {
+    "width": 1200,
+    "height": 800,
+    "widths": [
+      720,
+      1200
+    ]
+  },
+  "blog-gsm": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      720,
+      1200,
+      1600
+    ]
+  },
+  "blog-washes": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      720,
+      1200,
+      1600
+    ]
+  },
+  "blog-sample-to-bulk": {
+    "width": 1200,
+    "height": 800,
+    "widths": [
+      720,
+      1200
     ]
   }
 }

@@ -31,19 +31,32 @@ function cropBox(width, height, aspect, focusY = 0.5) {
   return { left: 0, top: Math.round((height - h) * focusY), width, height: h };
 }
 
+// `npm run images -- blog-` rebuilds only ids starting with "blog-"; every other image keeps its committed files and sizes.
+const only = process.argv[2];
+const generatedPath = path.join(root, "src/content/images.generated.json");
+const previous = only ? JSON.parse(await fs.readFile(generatedPath, "utf8")) : {};
 const generated = {};
 let bytes = 0;
 for (const img of manifest.images) {
+  if (only && !img.id.startsWith(only)) {
+    if (!previous[img.id]) throw new Error(`${img.id} has never been built; run without a filter first.`);
+    generated[img.id] = previous[img.id];
+    continue;
+  }
   const src = path.join(sourceRoot, img.src);
   const meta = await sharp(src).metadata();
-  const box = cropBox(meta.width, meta.height, img.aspect, img.focusY);
-  const widths = TARGET_WIDTHS.filter((w) => w < box.width);
-  widths.push(Math.min(box.width, TARGET_WIDTHS.at(-1)));
+  // Phone photos store their rotation in EXIF (orientation 5-8 means width and height are swapped on screen).
+  const turned = (meta.orientation ?? 1) >= 5;
+  const box = cropBox(turned ? meta.height : meta.width, turned ? meta.width : meta.height, img.aspect, img.focusY);
+  // An image may ask for its own widths (blog covers are shown large); the rest keep the site defaults.
+  const targets = img.widths ?? TARGET_WIDTHS;
+  const widths = targets.filter((w) => w < box.width);
+  widths.push(Math.min(box.width, targets.at(-1)));
   const uniqueWidths = [...new Set(widths)].sort((a, b) => a - b);
   const [aw, ah] = img.aspect.split(":").map(Number);
   for (const w of uniqueWidths) {
     const h = Math.round((w * ah) / aw);
-    const pipeline = sharp(src).extract(box).resize(w, h, { fit: "cover" });
+    const pipeline = sharp(src).rotate().extract(box).resize(w, h, { fit: "cover" });
     const avif = await pipeline.clone().avif({ quality: 52, effort: 5 }).toBuffer();
     const webp = await pipeline.clone().webp({ quality: 74, effort: 5 }).toBuffer();
     await fs.writeFile(path.join(outDir, `${img.id}-${w}.avif`), avif);

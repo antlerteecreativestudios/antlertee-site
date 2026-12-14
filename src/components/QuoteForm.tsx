@@ -26,7 +26,9 @@ const LABELS: Record<FieldName, string> = {
   message: "Message",
 };
 
-const ORDER: FieldName[] = ["name", "brand", "email", "whatsapp", "product", "quantity", "deadline", "message"];
+const ORDER: FieldName[] = ["name", "whatsapp", "email", "product", "quantity", "brand", "deadline", "message"];
+/** Optional fields kept in the "Add more details" drawer, so the form starts short. */
+const MORE: FieldName[] = ["brand", "deadline", "message"];
 
 function today(): string {
   const d = new Date();
@@ -52,8 +54,16 @@ export function validate(v: Values): Errors {
     else if (q > 1_000_000) e.quantity = "Enter a realistic quantity.";
   }
   if (v.deadline && v.deadline < today()) e.deadline = "Choose a date in the future.";
-  if (v.message.trim().length < 10) e.message = "Tell us a little about the order (at least 10 characters).";
   return e;
+}
+
+/** The message is optional here, but the inbox needs one, so a blank message becomes a short summary of the choices. */
+export function messageOrSummary(v: Values, products: Product[]): string {
+  const typed = v.message.trim();
+  if (typed.length >= 10) return typed;
+  const product = products.find((p) => p.slug === v.product);
+  const summary = `Quote request: ${product ? product.name : "not sure yet"}${v.quantity ? `, ${v.quantity} pcs` : ""}.`;
+  return typed ? `${summary} ${typed}` : summary;
 }
 
 function compose(v: Values, products: Product[]): { subject: string; body: string } {
@@ -72,7 +82,7 @@ function compose(v: Values, products: Product[]): { subject: string; body: strin
     "",
     ...details.filter(([, value]) => value).map(([label, value]) => `${label}: ${value}`),
     "",
-    v.message.trim(),
+    messageOrSummary(v, products),
   ].join("\n");
   const subject = `Quote request${v.brand.trim() ? `: ${v.brand.trim()}` : ""}${product ? ` (${product.name})` : ""}`;
   return { subject, body };
@@ -122,7 +132,7 @@ export function QuoteForm({ products }: { products: Product[] }) {
           email: v.email,
           whatsapp: v.whatsapp,
           brand: v.brand,
-          message: v.message,
+          message: messageOrSummary(v, products),
           fields,
           files: refs,
           website: honeypot,
@@ -267,24 +277,17 @@ export function QuoteForm({ products }: { products: Product[] }) {
           {err("name")}
         </div>
         <div className="field">
-          <label htmlFor="f-brand">
-            {LABELS.brand} <span className="opt">Optional</span>
-          </label>
-          <input {...fieldProps("brand")} type="text" autoComplete="organization" />
-          {err("brand")}
+          <label htmlFor="f-whatsapp">{LABELS.whatsapp}</label>
+          <input {...fieldProps("whatsapp")} type="tel" autoComplete="tel" inputMode="tel" placeholder="+44 7700 900123" />
+          <p className="hint" id="f-whatsapp-hint">
+            WhatsApp or email: at least one, so we can reply.
+          </p>
+          {err("whatsapp")}
         </div>
         <div className="field">
           <label htmlFor="f-email">{LABELS.email}</label>
           <input {...fieldProps("email")} type="email" autoComplete="email" inputMode="email" />
-          <p className="hint" id="f-email-hint">
-            Email or WhatsApp: at least one, so we can reply.
-          </p>
           {err("email")}
-        </div>
-        <div className="field">
-          <label htmlFor="f-whatsapp">{LABELS.whatsapp}</label>
-          <input {...fieldProps("whatsapp")} type="tel" autoComplete="tel" inputMode="tel" placeholder="+44 7700 900123" />
-          {err("whatsapp")}
         </div>
         <div className="field">
           <label htmlFor="f-product">{LABELS.product}</label>
@@ -311,29 +314,44 @@ export function QuoteForm({ products }: { products: Product[] }) {
           </p>
           {err("quantity")}
         </div>
-        <div className="field">
-          <label htmlFor="f-deadline">
-            {LABELS.deadline} <span className="opt">Optional</span>
-          </label>
-          <input {...fieldProps("deadline")} type="date" min={today()} />
-          {err("deadline")}
-        </div>
-        <div className="field full">
-          <label htmlFor="f-message">{LABELS.message}</label>
-          <textarea
-            {...fieldProps("message")}
-            rows={6}
-            required
-            defaultValue={preset ? `I'm interested in the ${preset.name} (${preset.sub}). ` : ""}
-          />
-          <p className="hint" id="f-message-hint">
-            Colours, GSM, fit, print or embroidery, labels. Have a tech pack or mockup? Add it below.
-          </p>
-          {err("message")}
-        </div>
-        <div className="field full">
-          <LeadFileDrop idPrefix="f-files" label="Tech pack, mockups or references" files={files} disabled={sending} />
-        </div>
+        {/* Open by itself when one of its fields has an error, so the error summary links land on a visible field. */}
+        <details className="field full more-details" open={MORE.some((k) => errors[k]) || undefined}>
+          <summary>Add more details (optional)</summary>
+          <p className="hint">Brand, deadline, colours, GSM, artwork or a tech pack. You can also send these later on WhatsApp.</p>
+          <div className="form-grid">
+            <div className="field">
+              <label htmlFor="f-brand">
+                {LABELS.brand} <span className="opt">Optional</span>
+              </label>
+              <input {...fieldProps("brand")} type="text" autoComplete="organization" />
+              {err("brand")}
+            </div>
+            <div className="field">
+              <label htmlFor="f-deadline">
+                {LABELS.deadline} <span className="opt">Optional</span>
+              </label>
+              <input {...fieldProps("deadline")} type="date" min={today()} />
+              {err("deadline")}
+            </div>
+            <div className="field full">
+              <label htmlFor="f-message">
+                {LABELS.message} <span className="opt">Optional</span>
+              </label>
+              <textarea
+                {...fieldProps("message")}
+                rows={5}
+                defaultValue={preset ? `I'm interested in the ${preset.name} (${preset.sub}). ` : ""}
+              />
+              <p className="hint" id="f-message-hint">
+                Colours, GSM, fit, print or embroidery, labels.
+              </p>
+              {err("message")}
+            </div>
+            <div className="field full">
+              <LeadFileDrop idPrefix="f-files" label="Tech pack, mockups or references" files={files} disabled={sending} />
+            </div>
+          </div>
+        </details>
         <div className="hp-field" aria-hidden="true">
           <label htmlFor="f-website">Website</label>
           <input id="f-website" name="website" type="text" tabIndex={-1} autoComplete="off" />

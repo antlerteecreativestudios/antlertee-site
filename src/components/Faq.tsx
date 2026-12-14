@@ -49,6 +49,12 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
                 </motion.div>
               )}
             </AnimatePresence>
+            {/* Closed answers stay in the HTML (hidden) so search engines and AI assistants can read them. */}
+            {!expanded && (
+              <div className="answer" hidden>
+                <p>{item.a}</p>
+              </div>
+            )}
           </li>
         );
       })}

@@ -87,7 +87,7 @@ export function ProductDetails({ product, back, headingId, headingLevel = "h2", 
         ))}
       </ul>
       <div className="pdp-cta">
-        <Link className="pill solid lg" href={`/contact/?product=${product.slug}`}>
+        <Link className="pill solid lg" href={`/contact/?product=${product.slug}#quote`}>
           Get my price on this
         </Link>
         <span className="pdp-price">Price on request</span>

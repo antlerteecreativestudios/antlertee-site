@@ -37,6 +37,11 @@ export default async function ContactPage() {
         dangerouslySetInnerHTML={{ __html: jsonLdScript({ "@context": "https://schema.org", "@type": "ContactPage", url: `${SITE_URL}/contact/`, mainEntity: { "@type": "Organization", name: brand.name, url: `${SITE_URL}/` } }) }}
       />
       <PageHero id="contact-title" title="Start your drop" line="Send the idea. We send back the price." clip="acid-hoodie">
+        <p className="mt-5">
+          <a className="pill solid lg" href="#quote">
+            Fill the 1-minute form
+          </a>
+        </p>
         <dl className="ct-facts">
           <div>
             <dt className="br">WhatsApp</dt>
@@ -65,7 +70,7 @@ export default async function ContactPage() {
         </dl>
       </PageHero>
 
-      <section className="ct-form band-paper" data-nav="light" data-snap="edge" aria-label="Quote form">
+      <section id="quote" className="ct-form band-paper" data-nav="light" data-snap="edge" aria-label="Quote form">
         <div className="ct-form-in">
           <Suspense fallback={<FormFallback />}>
             <QuoteForm products={products} />

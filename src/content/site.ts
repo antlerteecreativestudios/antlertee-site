@@ -19,7 +19,7 @@ export const brand = {
   country: "Pakistan",
   tagline: "Yarn to pack.",
   description:
-    "Private-label streetwear and garment manufacturing in Karachi, Pakistan. Heavyweight knitwear, fleece, outerwear and denim with in-house print, embroidery and specialised washes, from tech pack to bulk.",
+    "Custom clothing and private-label garment manufacturing in Karachi, Pakistan, for clothing brands, merch, teams and events. Knitwear, fleece, outerwear, denim and jerseys with in-house print, embroidery and specialised washes, from tech pack to bulk.",
 } as const;
 
 export const contact = {

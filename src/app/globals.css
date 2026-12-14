@@ -2990,7 +2990,23 @@ html.seen .loader {
   font-size: 12.5px;
   color: var(--mute);
 }
-.input {
+/* Optional quote fields, folded away so the form starts short. */
+.more-details {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.more-details > summary {
+  cursor: pointer;
+  width: fit-content;
+  font: 700 14px/1.3 var(--font-body);
+  text-decoration: underline;
+  text-decoration-color: var(--yellow);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.more-details > .form-grid {
+  margin-top: 18px;
+}.input {
   width: 100%;
   min-height: 50px;
   padding: 12px 14px;
@@ -3151,8 +3167,9 @@ main:focus {
 .blog-media {
   position: relative;
   display: block;
-  /* Height follows the screen, so a row of cards (image, date, title, summary) fits one screen. */
-  height: clamp(130px, 34svh, 420px);
+  /* Close to the 3:2 cover shape, so the photo is not cut to a thin strip; capped so a row of cards still fits a screen. */
+  aspect-ratio: 16 / 10;
+  max-height: 46svh;
   border-radius: 20px;
   overflow: hidden;
   background: var(--ink);
@@ -3233,8 +3250,9 @@ main:focus {
   padding: 0 var(--pad) 12vh;
   background: var(--paper);
 }
+/* The whole 3:2 photo shows: on a short screen the cover gets narrower instead of being cropped. */
 .post-cover {
-  max-width: 1100px;
+  max-width: min(1100px, calc(64svh * 1.5));
   margin: 0 auto;
   transform: translateY(-6vh);
   border-radius: 20px;
@@ -3246,7 +3264,7 @@ main:focus {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 64svh;
+  aspect-ratio: 3 / 2;
   object-fit: cover;
 }
 .post-body {
@@ -3260,6 +3278,13 @@ main:focus {
   margin-top: 2.2em;
   font: 900 clamp(26px, 2.8vw, 40px) / 1.02 var(--font-display);
   letter-spacing: var(--track);
+}
+.post-h3 {
+  margin-top: 1.4em;
+  font: 800 clamp(18px, 1.6vw, 22px) / 1.25 var(--font-display);
+}
+.post-h3 + p {
+  margin-top: 0.4em;
 }
 .post-list {
   padding-left: 1.2em;
@@ -3985,6 +4010,7 @@ main:focus {
 .svc-grid .blog-media {
   aspect-ratio: 4 / 5;
   height: auto;
+  max-height: none;
 }
 @media (min-width: 900px) {
   .blog-grid.svc-grid {
