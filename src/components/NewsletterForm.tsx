@@ -7,8 +7,29 @@ import "./newsletter.css";
 
 type Phase = { kind: "idle" } | { kind: "sending" } | { kind: "done" } | { kind: "error"; message: string };
 
-/** Footer newsletter sign-up: an email field and a button. Saves the address to the admin's Subscribers list. */
-export function NewsletterForm() {
+interface NewsletterCopy {
+  label: string;
+  cta: string;
+  sending: string;
+  note: string;
+  doneTitle: string;
+  doneNote: string;
+}
+
+const FOOTER_COPY: NewsletterCopy = {
+  label: "Get the next drop first",
+  cta: "Count me in",
+  sending: "Adding you…",
+  note: "New drops, new fabrics and how we make them. Now and then, never spam.",
+  doneTitle: "You\u2019re in.",
+  doneNote: "We\u2019ll send you the odd drop update and behind-the-scenes from the floor. Nothing else.",
+};
+
+/**
+ * Email sign-up: an email field and a button. Saves the address to the admin's Subscribers list (with the page it came
+ * from). The footer uses the default copy; other places pass their own copy and an onDone (the tech pack PDF download).
+ */
+export function NewsletterForm({ copy = FOOTER_COPY, onDone }: { copy?: NewsletterCopy; onDone?: () => void } = {}) {
   const id = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
@@ -33,6 +54,7 @@ export function NewsletterForm() {
       });
       if (res.ok) {
         setPhase({ kind: "done" });
+        onDone?.();
         return;
       }
       const body: unknown = await res.json().catch(() => null);
@@ -49,8 +71,8 @@ export function NewsletterForm() {
   if (phase.kind === "done") {
     return (
       <div className="nl nl-done" role="status">
-        <p className="nl-done-h">You&rsquo;re in.</p>
-        <p className="nl-note">We&rsquo;ll send you the odd drop update and behind-the-scenes from the floor. Nothing else.</p>
+        <p className="nl-done-h">{copy.doneTitle}</p>
+        <p className="nl-note">{copy.doneNote}</p>
       </div>
     );
   }
@@ -58,7 +80,7 @@ export function NewsletterForm() {
   return (
     <form className="nl" noValidate onSubmit={onSubmit} aria-busy={sending || undefined}>
       <label className="nl-label" htmlFor={`${id}-email`}>
-        Get the next drop first
+        {copy.label}
       </label>
       <div className="nl-row">
         <input
@@ -75,7 +97,7 @@ export function NewsletterForm() {
           disabled={sending}
         />
         <button type="submit" className="nl-btn" disabled={sending}>
-          <span>{sending ? "Adding you…" : "Count me in"}</span>
+          <span>{sending ? copy.sending : copy.cta}</span>
         </button>
       </div>
       <div className="nl-hp" aria-hidden="true">
@@ -92,7 +114,7 @@ export function NewsletterForm() {
             .
           </>
         ) : (
-          <>New drops, new fabrics and how we make them. Now and then, never spam.</>
+          copy.note
         )}
       </p>
     </form>

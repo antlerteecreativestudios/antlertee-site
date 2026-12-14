@@ -11,6 +11,7 @@ import { SiteNav } from "@/components/SiteNav";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { TrackingTags } from "@/components/TrackingTags";
 import { VercelAnalytics } from "@/components/VercelAnalytics";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { brand } from "@/content/site";
 import { metadataBase } from "@/lib/meta";
 import { getMediaOverrides } from "@/server/media";
@@ -72,7 +73,12 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                   <SiteNav />
                 </>
               }
-              after={<SiteFooter />}
+              after={
+                <>
+                  <SiteFooter />
+                  <WhatsAppButton />
+                </>
+              }
             >
               <main id="main" tabIndex={-1}>
                 {children}

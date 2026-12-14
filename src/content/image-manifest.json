@@ -387,6 +387,13 @@
     {"id": "blog-tech-pack", "src": "RESEARCH/drive-photos/357dec2d-9205-498b-ba9d-ece1b586a2d4.jpg", "aspect": "3:2", "focusY": 0.4, "widths": [720,1200,1600], "alt": "Small embroidered chest logo placed on a white tee"},
     {"id": "blog-gsm", "src": "RESEARCH/drive-photos/IMG_9018.JPG", "aspect": "3:2", "focusY": 0.62, "widths": [720,1200,1600], "alt": "Heavyweight washed sweatshirt worn front on"},
     {"id": "blog-washes", "src": "RESEARCH/drive-photos/IMG_9128.JPG", "aspect": "3:2", "focusY": 0.4, "widths": [720,1200,1600], "alt": "Acid-wash sweatshirt with a distressed print, laid flat"},
-    {"id": "blog-sample-to-bulk", "src": "RESEARCH/drive-photos/0f49796c-fd4e-40c9-9af6-de1eb90c725a.jpg", "aspect": "3:2", "focusY": 0.5, "widths": [720,1200,1600], "alt": "A stack of finished hoodies after bulk production"}
+    {"id": "blog-sample-to-bulk", "src": "RESEARCH/drive-photos/0f49796c-fd4e-40c9-9af6-de1eb90c725a.jpg", "aspect": "3:2", "focusY": 0.5, "widths": [720,1200,1600], "alt": "A stack of finished hoodies after bulk production"},
+    {"id": "work-warriors-21", "src": "RESEARCH/drive-photos/266379b3-a50f-43ec-8c56-82c44ff42a4a.jpg", "aspect": "3:4", "focusY": 0.45, "alt": "Green and gold Warriors basketball jersey, number 21"},
+    {"id": "work-warriors-shorts", "src": "RESEARCH/drive-photos/6f5466eb-61ae-48e2-8cff-1f2176d82919.jpg", "aspect": "3:4", "focusY": 0.5, "alt": "Matching green and gold Warriors basketball shorts"},
+    {"id": "work-horizon", "src": "RESEARCH/drive-photos/14f0df64-e191-4d83-9b24-3afc1f555bae.jpg", "aspect": "3:4", "focusY": 0.45, "alt": "Blue and orange Horizon basketball jersey, number 2"},
+    {"id": "work-prophetic-back", "src": "RESEARCH/drive-photos/91c072df-da54-4e63-844e-f22aa1d0d408.jpg", "aspect": "3:4", "focusY": 0.5, "alt": "White Prophetic Living tee with a large embroidered back badge"},
+    {"id": "work-prophetic-chest", "src": "RESEARCH/drive-photos/185c5abc-3a3d-423c-8941-fca2dc4ba0f8.jpg", "aspect": "3:4", "focusY": 0.5, "alt": "White Prophetic Living tee with a small embroidered chest logo"},
+    {"id": "work-prophetic-close", "src": "RESEARCH/drive-photos/3faf2268-6c13-4800-8333-74abd31fb54d.jpg", "aspect": "3:4", "focusY": 0.5, "alt": "Close-up of the Prophetic Living embroidery stitching"},
+    {"id": "work-dream-back", "src": "RESEARCH/drive-photos/IMG_1574 (1).JPG", "aspect": "3:4", "focusY": 0.5, "alt": "DREAM hoodie worn, rainbow reflective print across the back and sleeves"}
   ]
 }

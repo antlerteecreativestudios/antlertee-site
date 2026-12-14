@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { services } from "@/content/services";
+import { workCases } from "@/content/work";
 import { SITE_URL } from "@/content/site";
 import { getPosts, getProducts } from "@/lib/cms/content";
 import { absoluteUrl } from "@/lib/media";
@@ -14,6 +15,7 @@ const PAGES: { path: string; priority: number; changeFrequency: "weekly" | "mont
   { path: "/tech-pack-builder/", priority: 0.9, changeFrequency: "monthly" },
   { path: "/process/", priority: 0.8, changeFrequency: "monthly" },
   { path: "/about/", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/work/", priority: 0.7, changeFrequency: "monthly" },
   { path: "/blog/", priority: 0.7, changeFrequency: "weekly" },
   { path: "/contact/", priority: 0.7, changeFrequency: "yearly" },
   { path: "/credits/", priority: 0.2, changeFrequency: "yearly" },
@@ -33,6 +35,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority,
     })),
     ...services.map((s) => ({ url: `${SITE_URL}/manufacturing/${s.slug}/`, changeFrequency: "monthly" as const, priority: 0.8 })),
+    ...workCases.map((c) => ({ url: `${SITE_URL}/work/${c.slug}/`, changeFrequency: "yearly" as const, priority: 0.6 })),
     ...(await Promise.all(
       products.map(async (p) => ({
         url: `${SITE_URL}/products/${p.slug}/`,

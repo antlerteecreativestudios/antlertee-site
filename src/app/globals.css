@@ -4222,3 +4222,153 @@ main:focus {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
+
+/* ---------- conversion pieces (2026-12-14) ---------- */
+/* Mid-article ask: a quiet ink card, so it reads as part of the page and not as an ad. */
+.post-cta {
+  margin: clamp(32px, 6svh, 56px) 0;
+  padding: clamp(22px, 3vw, 32px);
+  border-radius: 20px;
+  background: var(--ink);
+  color: var(--paper);
+}
+.post-cta p {
+  margin: 0;
+}
+.post-cta-title {
+  font: 800 clamp(22px, 2.2vw, 30px) / 1.1 var(--font-display);
+  letter-spacing: -0.02em;
+}
+.post-cta .post-cta-text {
+  margin-top: 10px;
+  max-width: 48ch;
+  font-size: 16px;
+  color: #c9c4bb;
+}
+.post-cta .post-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 20px;
+}
+.post-cta .pill.inked {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--ink);
+}
+.post-cta .pill.inked:hover {
+  background: var(--paper);
+  border-color: var(--paper);
+}
+.post-cta-row a:not(.pill) {
+  color: var(--paper);
+  font-size: 15px;
+  text-underline-offset: 5px;
+  text-decoration-color: var(--line-inv);
+}
+.post-cta-row a:not(.pill):hover {
+  text-decoration-color: var(--yellow);
+}
+
+/* Client work */
+.work-media {
+  aspect-ratio: 4 / 3;
+  max-height: 62svh;
+}
+.work-media img {
+  object-position: 50% 30%;
+}
+.work-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: clamp(10px, 1.4vw, 18px);
+  max-width: 1200px;
+  margin: 0 auto clamp(32px, 6svh, 64px);
+  padding: 0;
+  list-style: none;
+}
+.work-gallery li {
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--paper-2);
+}
+.work-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.home-link-ink {
+  color: var(--ink);
+  text-decoration-color: var(--line);
+}
+
+/* Home: client logos right under the hero, small and calm. */
+.logo-strip {
+  padding: clamp(28px, 5svh, 48px) var(--pad);
+  background: var(--ink);
+  color: var(--paper);
+  border-top: 1px solid var(--line-inv);
+}
+.logo-strip-title {
+  margin: 0 0 clamp(14px, 2.4svh, 22px);
+  font: 500 13px / 1.4 var(--font-body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mute-inv);
+}
+.logo-strip .logo-track li {
+  width: clamp(120px, 11vw, 180px);
+  max-height: none;
+  padding: clamp(8px, 1vw, 14px);
+  border-radius: 12px;
+}
+
+/* Phones: WhatsApp, one thumb away. Desktop has it in the footer and the call-to-action bands. */
+.wa-fab {
+  display: none;
+}
+@media (max-width: 859.98px) {
+  .wa-fab {
+    position: fixed;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    z-index: 60;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #25d366;
+    color: #fff;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+    transition: transform 0.2s;
+  }
+  .wa-fab:active {
+    transform: scale(0.94);
+  }
+}
+@media print {
+  .wa-fab {
+    display: none;
+  }
+}
+
+/* Tech pack PDF for an email: the footer sign-up form on its own ink card. */
+.tp-pdf {
+  max-width: 620px;
+  margin-top: 28px;
+  padding: clamp(20px, 3vw, 30px);
+  border-radius: 20px;
+  background: var(--ink);
+  color: var(--paper);
+}
+.tp-pdf .tp-pdf-alt {
+  margin: 14px 0 0;
+  font-size: 14px;
+  color: var(--mute-inv);
+}
+.tp-pdf-alt a {
+  color: var(--paper);
+  text-underline-offset: 4px;
+}

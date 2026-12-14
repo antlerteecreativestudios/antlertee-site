@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Picture } from "@/components/Picture";
+import { PostCta } from "@/components/PostCta";
 import { QuoteCta } from "@/components/QuoteCta";
 import { formatPostDate, type Block } from "@/content/blog";
 import { SITE_URL, brand } from "@/content/site";
@@ -73,6 +74,9 @@ export default async function PostPage({ params }: Params) {
   if (!post) notFound();
   const more = (await getPosts()).filter((p) => p.slug !== post.slug).slice(0, 2);
   const img = await slotImage(post.image);
+  // The price ask goes before the section heading nearest the middle, where readers who are sold decide.
+  const h2s = post.body.flatMap((b, i) => (b.type === "h2" && i > 0 ? [i] : []));
+  const ctaAt = h2s.length ? h2s.reduce((a, i) => (Math.abs(i - post.body.length / 2) < Math.abs(a - post.body.length / 2) ? i : a)) : -1;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -108,7 +112,7 @@ export default async function PostPage({ params }: Params) {
             <Picture id={post.image} sizes="(max-width: 860px) 92vw, 900px" priority />
           </figure>
           <div className="post-body prose-lg">
-            {post.body.map(renderBlock)}
+            {post.body.map((b, i) => (i === ctaAt ? [<PostCta key="cta" />, renderBlock(b, i)] : renderBlock(b, i)))}
             {/* Every guide points to the free tech pack template, our page closest to page one in search. */}
             <p className="post-note">
               Free tech pack template: <Link href="/tech-pack-builder/">build your tech pack online or download the PDF</Link>. No

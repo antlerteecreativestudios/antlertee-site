@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Picture } from "@/components/Picture";
 import { Reveal } from "@/components/Reveal";
 import { brandLogos, hardGarments, spotify } from "@/content/clients";
@@ -13,7 +14,7 @@ import { CollabLockup } from "./CollabLockup";
  * twice so the loop has no seam; the copy is hidden from screen readers. Hover or focus pauses it; reduced motion
  * shows the single set as a still, wrapped row (CSS).
  */
-function LogoRun() {
+export function LogoRun() {
   const tiles = (copy: boolean) =>
     brandLogos.map((b) => (
       <li key={`${b.file}${copy ? "-copy" : ""}`} style={{ background: b.bg }} aria-hidden={copy || undefined}>
@@ -53,6 +54,11 @@ export function CollabSection() {
           <Reveal className="cw-spot-copy">
             <CollabLockup />
             <p>{spotify.text}</p>
+            <p>
+              <Link className="home-link home-link-ink" href="/work/">
+                See all client work <span aria-hidden="true">→</span>
+              </Link>
+            </p>
           </Reveal>
           <ul className="cw-spot-grid">
             {spotify.images.map((img, i) => (
@@ -64,6 +70,18 @@ export function CollabSection() {
         </div>
         <LogoRun />
       </div>
+    </section>
+  );
+}
+
+/** Home, right under the hero: the client logos as quiet proof before anyone scrolls far. */
+export function LogoStrip() {
+  return (
+    <section className="logo-strip" data-nav="dark" data-snap="edge" aria-labelledby="logo-strip-title">
+      <h2 id="logo-strip-title" className="logo-strip-title">
+        Made for brands, teams and events
+      </h2>
+      <LogoRun />
     </section>
   );
 }

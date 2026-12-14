@@ -1,4 +1,4 @@
-import { ClientWork } from "@/components/home/ClientWork";
+import { ClientWork, LogoStrip } from "@/components/home/ClientWork";
 import { FloorStrip } from "@/components/home/FloorStrip";
 import { HomeHero } from "@/components/home/HomeHero";
 import { Orbit } from "@/components/home/Orbit";
@@ -40,6 +40,7 @@ export default async function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript([organization, website]) }} />
       <HomeHero />
+      <LogoStrip />
       <Statement />
       <WorkGallery />
       <FloorStrip />

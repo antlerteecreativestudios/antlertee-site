@@ -598,5 +598,61 @@
       720,
       1200
     ]
+  },
+  "work-warriors-21": {
+    "width": 720,
+    "height": 960,
+    "widths": [
+      360,
+      720
+    ]
+  },
+  "work-warriors-shorts": {
+    "width": 720,
+    "height": 960,
+    "widths": [
+      360,
+      720
+    ]
+  },
+  "work-horizon": {
+    "width": 720,
+    "height": 960,
+    "widths": [
+      360,
+      720
+    ]
+  },
+  "work-prophetic-back": {
+    "width": 720,
+    "height": 960,
+    "widths": [
+      360,
+      720
+    ]
+  },
+  "work-prophetic-chest": {
+    "width": 720,
+    "height": 960,
+    "widths": [
+      360,
+      720
+    ]
+  },
+  "work-prophetic-close": {
+    "width": 720,
+    "height": 960,
+    "widths": [
+      360,
+      720
+    ]
+  },
+  "work-dream-back": {
+    "width": 720,
+    "height": 960,
+    "widths": [
+      360,
+      720
+    ]
   }
 }

@@ -1,8 +1,9 @@
 import { PageHero } from "@/components/PageHero";
 import Link from "next/link";
 import { Faq } from "@/components/Faq";
+import { TechPackPdfForm } from "@/components/techpack/TechPackPdfForm";
 import { QuoteCta } from "@/components/QuoteCta";
-import { SITE_URL, brand, facts, whatsappLink, TECH_PACK_PDF } from "@/content/site";
+import { SITE_URL, brand, facts, whatsappLink } from "@/content/site";
 import { pageMeta } from "@/lib/meta";
 import { jsonLdScript } from "@/lib/json-ld";
 
@@ -143,11 +144,9 @@ export default function TechPackBuilderPage() {
         <p style={{ marginTop: 28 }}>
           <Link className="pill inked lg" href="/process/#build-tech-pack">
             Start step one
-          </Link>{" "}
-          <a className="pill lg" href={TECH_PACK_PDF} download>
-            Grab the blank PDF
-          </a>
+          </Link>
         </p>
+        <TechPackPdfForm />
       </section>
 
       <section className="section" data-nav="light" data-snap="edge" aria-labelledby="tpb-faq">
