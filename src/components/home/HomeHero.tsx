@@ -10,14 +10,13 @@ export function HomeHero() {
     <section className="pr-hero home-hero" data-nav="dark" data-snap="fit" aria-labelledby="hero-title">
       <div className="pr-hero-in">
         <div className="pr-copy">
-          {/* The kicker sits inside the h1 so search engines read what we do; the big words stay the brand line. */}
+          {/* The line under the brand words sits inside the h1 so search engines read what we do. */}
           <h1 id="hero-title" className="h-page pr-title home-title">
-            <span className="home-kicker">{hero.kicker}</span>
             Yarn to
             <br />
             pack<span className="dot">.</span>
+            <span className="home-kicker">{hero.kicker}</span>
           </h1>
-          <p className="pr-lead home-lead">{hero.lede}</p>
           <div className="pr-ctas">
             <Link className="pill solid lg" href="/contact/#quote">
               Get my price

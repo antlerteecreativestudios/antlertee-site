@@ -7,8 +7,8 @@ import { contact, facts } from "./site";
 
 export const hero = {
   label: ["Custom garment manufacturing", "Karachi, PK"],
-  kicker: "Custom clothing manufacturer in Pakistan",
-  lede: `Hoodies, tees, jackets, denim and jerseys made to your spec for clothing brands, merch, teams and events. From ${facts.moq} pieces, shipped worldwide.`,
+  kicker: "Custom clothing manufacturer",
+  lede: "Premium knitwear, outerwear and denim for clothing brands. Tech pack in, finished garments out, under your label.",
   tags: [`MOQ ${facts.moq} / colour`, "Worldwide shipping"],
   phases: [
     { n: "01", title: "Pattern & cut", detail: "Custom GSM, fits, Pantone" },
