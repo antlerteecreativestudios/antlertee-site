@@ -7,7 +7,13 @@ import { contact, facts } from "./site";
 
 export const hero = {
   label: ["Custom garment manufacturing", "Karachi, PK"],
-  kicker: "Custom clothing manufacturer",
+  /** Tagline: "Custom <keyword> Manufacturer". The keyword keeps changing; `full` is the line search engines and screen readers get. */
+  kicker: {
+    before: "Custom",
+    words: ["Garment", "Hoodie", "T-Shirt", "Jacket", "Denim", "Jersey", "Streetwear"],
+    after: "Manufacturer",
+    full: "Custom garment manufacturer: hoodies, T-shirts, jackets, denim, jerseys and streetwear",
+  },
   lede: "Premium knitwear, outerwear and denim for clothing brands. Tech pack in, finished garments out, under your label.",
   tags: [`MOQ ${facts.moq} / colour`, "Worldwide shipping"],
   phases: [
@@ -29,7 +35,7 @@ export const yarnToPackPhases = [
 ] as const;
 
 export const statement = {
-  text: "We build garments for brands that refuse average. Heavyweight knits, specialised washes, print and embroidery, from your tech pack to bulk, under one roof in Karachi.",
+  text: "We build garments for brands that refuse average. Heavyweight knits, specialised washes, print and embroidery, from your tech pack to bulk, under one roof.",
   meta: ["Karachi, PK", `${facts.brandsServed} brands`, "Exported worldwide"],
 };
 

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { YarnToPack } from "@/components/process/YarnToPack";
+import { KeywordSwap } from "@/components/home/KeywordSwap";
 import { hero } from "@/content/copy";
 
 /**
@@ -10,22 +11,30 @@ export function HomeHero() {
     <section className="pr-hero home-hero" data-nav="dark" data-snap="fit" aria-labelledby="hero-title">
       <div className="pr-hero-in">
         <div className="pr-copy">
-          {/* The line under the brand words sits inside the h1 so search engines read what we do. */}
           <h1 id="hero-title" className="h-page pr-title home-title">
             Yarn to
             <br />
             pack<span className="dot">.</span>
-            <span className="home-kicker">{hero.kicker}</span>
+            <span className="home-kicker">
+              <span className="sr-only"> {hero.kicker.full}</span>
+              <span aria-hidden="true">
+                {hero.kicker.before} <KeywordSwap words={hero.kicker.words} /> {hero.kicker.after}
+              </span>
+            </span>
           </h1>
           <div className="pr-ctas">
-            <Link className="pill solid lg" href="/contact/#quote">
-              Get my price
+            <Link className="pill solid lg" href="/process/#tech-pack">
+              Start your drop
             </Link>
-            <Link className="home-link" href="/products/">
-              Peek inside the rack <span aria-hidden="true">→</span>
+            <Link className="pill on-dark lg" href="/products/">
+              Peek inside the rack
             </Link>
           </div>
-          <p className="home-facts">{hero.tags.join("  ·  ")}</p>
+          <ul className="hero-chips" aria-label="Key facts">
+            {hero.tags.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
         </div>
         <YarnToPack />
       </div>

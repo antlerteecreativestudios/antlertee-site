@@ -191,6 +191,7 @@ html.lenis body {
   border-color: var(--ink);
   color: var(--paper);
 }
+.sr-only,
 .sr-only-focusable:not(:focus) {
   position: absolute;
   width: 1px;
@@ -4297,6 +4298,30 @@ main:focus {
   display: block;
   width: 100%;
   height: auto;
+}
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font: 600 14px/1 var(--font-body);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--paper);
+  text-decoration: underline;
+  text-decoration-color: var(--line-inv);
+  text-underline-offset: 8px;
+  text-decoration-thickness: 1.5px;
+  transition: text-decoration-color 0.2s;
+}
+.home-link span {
+  transition: transform 0.2s;
+}
+.home-link:hover {
+  text-decoration-color: var(--yellow);
+}
+.home-link:hover span {
+  transform: translateX(4px);
 }
 .home-link-ink {
   color: var(--ink);
